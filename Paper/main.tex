@@ -135,7 +135,9 @@ Task Planning, Large Language Model, Natural Language Processing, Embodied AI, S
 \begin{summary}
 % 「ショートノート」は 200 ワード，それ以外は200〜500 ワード
 % 以内の英文でsummaryを記す
-Household action planning requires identifying relevant objects and tracking their states and relations as actions are executed. This study examines a concrete implementation of sequential planning with large language models (LLMs) in VirtualHome. Code extracts object identifiers, states, support and containment relations, and agent relations from simulator graphs and converts them into text. An LLM generates an action, checks natural-language preconditions, and, when it rejects the candidate, identifies unmet conditions and regenerates the action once. The regenerated action is executed without another check. The contribution is a documented implementation, a task collection, and diagnostic evidence about their limitations.
+When a typical procedure inferred from an instruction also fits the environment, task success alone does not establish whether a large language model (LLM) used the supplied state information. Our primary contribution is a household task formulation and dataset for evaluating behavior that must change with the initial state. The dataset includes multiple instances with the same templated instruction and scene but different object states. For example, turning on all four light switches requires no action when all are on, whereas only the two off switches need to be operated when the others are already on. This design examines object-specific action selection and termination when the goal is initially satisfied. It complements existing benchmarks for state-dependent planning without claiming that varying initial states is itself new.
+
+The evaluation uses sequential planning in VirtualHome. Code extracts object identifiers, states, and relations from simulator graphs and converts them into text. An LLM generates an action and checks its preconditions. If it rejects the candidate, it identifies unmet conditions and regenerates the action once; the regenerated action is executed without another check.
 
 The collection contains 618 instances with templated instructions and varied initial conditions: 312 state-change and 103 placement test instances, with 203 instances reserved as prompt examples. The evaluation links overall task performance, component comparisons, and case analysis. The overall evaluation covers 18 conditions across the two task categories. GPT-4o with Multi Prompts and verification achieved 279/312 (89.4\%) successes for state changes and 84/103 (81.6\%) for placement. Success- and failure-specific action lengths characterize execution outcomes, while retrieval analysis examines the similarity between instructions and selected examples.
 
@@ -157,7 +159,7 @@ Component comparisons use four selected tasks, two models, ten conditions, and t
 \input{sec6}
 
 \begin{acknowledgment}
-本研究成果の一部は，国立研究開発法人新エネルギー・産業 技術総合開発機構 (NEDO) の委託業務 (JPNP20006) の結果として得られたものです．本研究の一部はJSPS科研費 23K11221，23K28377, 25K03232の助成を受けたものです．
+本研究成果の一部は，国立研究開発法人新エネルギー・産業技術総合開発機構 (NEDO) の委託業務 (JPNP20006) の結果として得られたものです．本研究の一部はJSPS科研費 23K11221，23K28377， 25K03232の助成を受けたものです．
 \end{acknowledgment}
 
 
@@ -173,7 +175,7 @@ Component comparisons use four selected tasks, two models, ten conditions, and t
 \profile{m}{森田 武史}{2008年慶應義塾大学大学院理工学研究科後期博士課程修了．同年，日本学術振興会特別研究員(PD)．2009年慶應義塾大学大学院理工学研究科特別研究助教．2011年青山学院大学社会情報学部助手．2014年同助教．2015年慶應義塾大学理工学部管理工学科専任講師（有期）．2019年同准教授（有期）．2020年より青山学院大学理工学部情報テクノロジー学科准教授．2023年同教授．現在に至る．2022年より産業技術総合研究所人工知能研究センターの招聘研究員を兼任．博士（工学）．セマンティックWebとオントロジーに関する研究に従事．情報システム学会，ACM，日本データベース学会，電子情報通信学会，情報処理学会，言語処理学会の各会員．}{morita}
 \profile{m}{江上 周作}{2018年日本学術振興会特別研究員(DC2)．2019年電気通信大学大学院情報理工学研究科博士後期課程修了．同年海上・港湾・航空技術研究所研究員．2020年より産業技術総合研究所研究員．2023年より同研究所人工知能研究センター主任研究員．現在に至る．2019年より法政大学理工学部兼任講師，2023年より電気通信大学大学院情報理工学研究科連携准教授を兼任．博士（工学）．セマンティックWeb，オントロジー，知識グラフの構築と活用の研究に従事．2018年度，2022年度人工知能学会研究会優秀賞．2022年度同学会全国大会優秀賞．ISWC2021 Best Poster Award．言語処理学会，情報処理学会，IEEE，ACM，IAOAの各会員．}{egami}
 \profile{m}{鵜飼 孝典}{1992年3月東京工業大学大学院理工学研究科修士課程修了．2013年東京工業大学大学院情報理工学研究科博士課程修了. 1992年より2026年7月まで富士通株式会社研究員. 2026年8月より産業技術総合研究所招聘研究員. 博士(工学). 専門は知識グラフ，グラフ・ニューラル・ネットワーク，要求工学．人工知能学会，情報処理学会の各会員．}{ugai}
-\profile{m}{福田 賢一郎}{2001年東京大学大学院理学系研究科情報科学専攻博士後期課程修了. 2000年日本学術振興会特別研究員，2001年より産業技術総合研究所 研究員. 2020年より同人工知能研究センター 研究チーム長, 現在に至る. 2023年より電気通信大学大学院情報理工学研究科連携教授を兼任，2024年より東北大学非常勤講師．博士（理学）．専門は知識表現，人工知能, サービス工学, バイオインフォマティクス．人間の日常生活, とりわけ人と環境, エージェント, サービスの間のインタラクションで構成される生活活動の知識表現, 実世界に埋め込まれる人工知能の研究に従事．2015年電気情報通信学会優秀研究賞，2016年情報処理学会優秀発表賞，2017年，2023年人工知能学会研究会優秀賞．HCII2021 Best Paper Award，ISWC2021 Best Poster Award．サービス学会，ACM，OMG Robotics DTFの各会員．}{fukuda}
+\profile{m}{福田 賢一郎}{2001年東京大学大学院理学系研究科情報科学専攻博士後期課程修了. 2000年日本学術振興会特別研究員，2001年より産業技術総合研究所 研究員. 2020年より同人工知能研究センター 研究チーム長, 現在に至る. 2023年より電気通信大学大学院情報理工学研究科連携教授を兼任，2024年より東北大学非常勤講師．博士（理学）．専門は知識表現，人工知能, サービス工学, バイオインフォマティクス．人間の日常生活, とりわけ人と環境, エージェント, サービスの間のインタラクションで構成される生活活動の知識表現, 実世界に埋め込まれる人工知能の研究に従事．2015年電子情報通信学会優秀研究賞，2016年情報処理学会優秀発表賞，2017年，2023年人工知能学会研究会優秀賞．HCII2021 Best Paper Award，ISWC2021 Best Poster Award．サービス学会，ACM，OMG Robotics DTFの各会員．}{fukuda}
 \end{biography}
 
 \end{document}

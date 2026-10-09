@@ -1,0 +1,15 @@
+﻿code,kind,split,source_id,task,scene,initial_room,reference_length,action_cap,goal_count,selection_reason,simulator_preflight,source_sha256
+T01,state_change_task,test,test_task1,Turn on all lightswitches,1,livingroom,0,0,4,初期充足・無行動終了,pending,9917b2db79d86dd16756fce3e4acaac2f5c1fc62107a4e82cd42186bd038e128
+T02,state_change_task,test,test_task3,Turn on all lightswitches,1,kitchen,2,4,4,未達1個,pending,9917b2db79d86dd16756fce3e4acaac2f5c1fc62107a4e82cd42186bd038e128
+T03,state_change_task,test,test_task4,Turn on all lightswitches,1,kitchen,4,8,4,未達2個・T04との対象ID対照,pending,9917b2db79d86dd16756fce3e4acaac2f5c1fc62107a4e82cd42186bd038e128
+T04,state_change_task,test,test_task6,Turn on all lightswitches,1,kitchen,4,8,4,未達2個・既存ケース,pending,9917b2db79d86dd16756fce3e4acaac2f5c1fc62107a4e82cd42186bd038e128
+T05,state_change_task,test,test_task16,Turn on all lightswitches,1,bedroom,8,16,4,未達4個,pending,9917b2db79d86dd16756fce3e4acaac2f5c1fc62107a4e82cd42186bd038e128
+T06,state_change_task,test,test_task24,Turn off all lightswitches,1,livingroom,4,8,4,消灯指示・未達2個,pending,9917b2db79d86dd16756fce3e4acaac2f5c1fc62107a4e82cd42186bd038e128
+T07,placement_task,test,test_task1,Put all cupcakes on the kitchencounter,1,bathroom,8,16,2,支持関係・既存ケース（参照再生失敗記録あり）,pending,7cd51148ec9133878247f1e105cf5737f6ac7bc1e01900afe94a9d385347a43b
+T08,placement_task,test,test_task4,Put all bellpeppers on the kitchencounter,1,bathroom,0,0,6,配置の初期充足・参照長0,pending,7cd51148ec9133878247f1e105cf5737f6ac7bc1e01900afe94a9d385347a43b
+T09,placement_task,test,test_task57,Put all peaches on the kitchentable,4,livingroom,8,16,3,支持関係・別物体とシーン,pending,7cd51148ec9133878247f1e105cf5737f6ac7bc1e01900afe94a9d385347a43b
+T10,placement_task,test,test_task65,Put all plums in the fridge,4,bedroom,9,18,2,閉容器・複数物体・既存ケース,pending,7cd51148ec9133878247f1e105cf5737f6ac7bc1e01900afe94a9d385347a43b
+T11,placement_task,test,test_task69,Put all crackers in the fridge,4,bedroom,8,16,2,開容器・T12との初期状態対照,pending,7cd51148ec9133878247f1e105cf5737f6ac7bc1e01900afe94a9d385347a43b
+T12,placement_task,test,test_task70,Put all crackers in the fridge,4,bedroom,9,18,2,閉容器・T11との初期状態対照,pending,7cd51148ec9133878247f1e105cf5737f6ac7bc1e01900afe94a9d385347a43b
+W01,state_change_task,example,example_task2,Turn on all faucets,1,bedroom,2,4,2,練習・蛇口の操作,pending,8a81f3f5db8ffce3651783418bb8ed518620341abf5405eba44c03ec7666be16
+W02,placement_task,example,example_task12,Put all apples in the fridge,1,kitchen,9,18,2,練習・容器への配置,pending,5f22e51905f3f6a907b1ff92a5da2ca6a8bc94a78bcee814c5c1125318fac74e

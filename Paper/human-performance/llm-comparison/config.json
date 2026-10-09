@@ -1,0 +1,12 @@
+{
+  "protocol_version": "offline-comparison-v1",
+  "models": ["gpt-4o-mini-2024-07-18", "gpt-4o-2024-08-06"],
+  "sessions": ["P01", "P02", "P03"],
+  "temperature": 0,
+  "max_completion_tokens": 4096,
+  "max_actions": 40,
+  "timeout_seconds": 60,
+  "history_policy": "practice_only_no_previous_main_trials",
+  "scoring_policy": "verbatim_no_repair",
+  "endpoint": "https://api.openai.com/v1/chat/completions"
+}

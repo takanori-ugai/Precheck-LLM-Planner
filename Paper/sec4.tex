@@ -11,9 +11,9 @@
 
 
 \subsection{家庭環境知識の取得} \label{sec4.1}
-\ref{proposed_method}の「家庭環境知識の取得」では，シミュレータのグラフをコードで抽出・自然言語化する．この抽出処理自体にLLMは用いない．まずspaCyの\texttt{en\_core\_web\_sm}でタスク文を解析し，品詞がNOUNの語と\texttt{inflection.singularize}による単数形候補を取得する．次に，その語集合に\texttt{class\_name}が一致する物体ノードを家屋全体から選ぶ．文字列一致による選択であり，同義語検索や指示中の修飾関係の解析は行わない．
+\ref{proposed_method}の「家庭環境知識の取得」では，シミュレータのグラフをコードで抽出・自然言語化する．この抽出処理自体にLLMは用いない．まずspaCy~\footnote{https://spacy.io/}の\texttt{en\_core\_web\_sm}でタスク文を解析し，品詞がNOUNの語と\texttt{inflection.\allowbreak singularize}による単数形候補を取得する．次に，その語集合に\texttt{class\_name}が一致する物体ノードを家屋全体から選ぶ．文字列一致による選択であり，同義語検索や指示中の修飾関係の解析は行わない．
 
-選択した物体について，状態配列と，出辺のON・INSIDEを走査する．INSIDEの相手が\texttt{bathroom, bedroom, kitchen, livingroom}のいずれかなら所属部屋として扱い，それ以外なら容器として扱う．ONの相手は支持物として扱うが，相手クラスが\texttt{walk}または\texttt{floor}の場合は除外する．\texttt{walk}は公開コード中の文字列をそのまま記したものである．支持物・容器を追加対象として一度だけ展開し，その状態・支持／包含関係・所属部屋を読む．追加対象からさらにノード集合を再帰的に拡張する処理はない．また，既に選択済みのノードが追加対象にも現れると，そのノードの記録を初期化して再走査する．各ON・INSIDE・所属部屋の格納欄は単一値であり，複数の同種関係はグラフの走査順に上書きされる．
+選択した物体について，状態配列と，出辺のON・INSIDEを走査する．INSIDEの相手が\texttt{bathroom,\allowbreak bedroom, kitchen, livingroom}のいずれかなら所属部屋として扱い，それ以外なら容器として扱う．ONの相手は支持物として扱うが，相手クラスが\texttt{walk}または\texttt{floor}の場合は除外する．\texttt{walk}は公開コード中の文字列をそのまま記したものである．支持物・容器を追加対象として一度だけ展開し，その状態・支持／包含関係・所属部屋を読む．追加対象からさらにノード集合を再帰的に拡張する処理はない．また，既に選択済みのノードが追加対象にも現れると，そのノードの記録を初期化して再走査する．各ON・INSIDE・所属部屋の格納欄は単一値であり，複数の同種関係はグラフの走査順に上書きされる．
 
 エージェントについては，ID 1の出辺から所属部屋，左右の手の保持物，抽出対象へのCLOSE関係を取得する．エージェントのノード状態配列は自然言語化していない．物体が保持する対象の列挙も，走査時の抽出集合に含まれる物体に限られ，全内容物の列挙ではない．
 
@@ -22,6 +22,7 @@
 
 
 \subsubsection{実環境知識の入力例}\label{sec4.real_inputs}
+Listing~\ref{lst:real_state_input}と\ref{lst:real_placement_input}に，
 \ref{sec5.additional}の構成要素比較C1・GPT-4o・反復0から，状態変化\texttt{test\_task6}と配置\texttt{test\_task65}の最初の終了判定へ送信した環境知識を示す．末尾の終了判定指示を除いた全文であり，重複したandも送信内容のままである．
 
 \begingroup
@@ -33,9 +34,9 @@ The lightswitch (173) is OFF and and is INSIDE the bedroom (73).
 The lightswitch (261) is ON and and is INSIDE the kitchen (205).
 The lightswitch (427) is OFF and and is INSIDE the livingroom (335).
 You are INSIDE the kitchen (205).
-
 \end{lstlisting}
 \endgroup
+
 人物の初期位置は$(-2.41545,1.25,-7.44353151)$である．WALKでlightswitch 173へ移動すると人物の所属がbedroom 73となり，対象へのCLOSE関係が付加された．続くSWITCHONで173はOFFからONへ変化した．部屋・物体ID・現在状態を併せて提示することで，同名物体の区別と部屋をまたぐ行動を扱う．
 
 \begingroup
@@ -85,7 +86,7 @@ Step1:
 
 \ref{proposed_method}の「タスク完了の判定」では，LLMが家庭環境知識に基づき，タスクが完了しているかを判定する．
 
-Listing~\ref{prompt1}はMulti Promptsにおける入力の内容を示す．実装では環境知識に終了判定文を連結し，systemメッセージと一つのuserメッセージで問い合わせる．Single Promptでは終了判定文の文面が異なる．メッセージの構成を表\ref{tab:prompt_calls}に示す．空白・改行を含む組立てコードは\path{Paper/listings/prompt_spec.py}で公開する．
+Listing~\ref{prompt1}はMulti Promptsにおける入力の内容を示す．実装では環境知識に終了判定文を連結し，systemメッセージと一つのuserメッセージで問い合わせる．Single Promptでは終了判定文の文面が異なる．メッセージの構成を\ref{tab:prompt_calls}に示す．空白・改行を含む組立てコードは\path{Paper/listings/prompt_spec.py}で公開する．
 
 出力が文字列``End''と完全一致した場合に通常の採点へ進む．前後の空白を除去する処理はない．参照列長が0の場合は，最初の出力が``End''ならゴールグラフを再確認せず成功，``Continue''なら上限到達による失敗として返す．これ以外の出力に対する専用の再問い合わせ処理はなく，行動生成へ進む．
 
@@ -100,9 +101,7 @@ Listing~\ref{prompt1}はMulti Promptsにおける入力の内容を示す．実�
 
 これらに冒頭の生成指示を加えた5要素を，Single Promptでは一つのuserメッセージに連結し，Multi Promptsでは順序を保った五つのuserメッセージとして渡す．これとは別に，両方式ともsystemメッセージ1件を付ける．どちらも，次の行動を生成する呼び出しは1回である．Multi Promptsは，要素ごとにLLMの応答を得てから次を提示する方式ではない．各周回で更新した環境知識と，それまでに実行成功した行動履歴からメッセージを作り直す．修正前の候補行動や過去の前提条件判定は次周回の実行履歴には追加しない．
 
-事例検索には\texttt{sentence-transformers/all-MiniLM-L6-v2}を用いる．事例集合の異なるタスク名を埋め込み，入力タスク名とのコサイン類似度が最大の1名を選ぶ．同名の事例が複数ある場合は最長の参照行動列を採択する．長さ同点はJSON中で先に現れる事例を選ぶ．検索の候補名は公開コードで\texttt{set}からリストへ変換されるため，類似度同点時の候補順序は固定されていない．シーン，初期状態，ゴールIDは検索に用いない．
-
-この選択処理では，タスク名の重複を除いて検索した後に，同名事例の行動列長を比較する．Huangらの公開実装は各事例のタスク名を検索して最大類似度の事例を直接取得するため，同名事例から最長列を選ぶ点が異なる．両方式の「タスク名」はいずれも自然言語の指示文そのものを指し，これをベクトル化して検索する点は共通である．ここでの選択手順の違いは，検索入力の種類ではなく，同名事例から最長の参照行動列を採択する処理にある．
+事例検索には\texttt{sentence-transformers/\\all-MiniLM-L6-v2}を用いる．事例集合の異なるタスク名を埋め込み，入力タスク名とのコサイン類似度が最大の1名を選ぶ．同名の事例が複数ある場合は最長の参照行動列を採択する．長さ同点はJSON中で先に現れる事例を選ぶ．検索の候補名は公開コードで\texttt{set}からリストへ変換されるため，類似度同点時の候補順序は固定されていない．シーン，初期状態，ゴールIDは検索に用いない．
 
 
 
@@ -135,7 +134,7 @@ Preconditions: @\textcolor{red}{\textit{[ Preconditions ]}}@
 
 \ref{proposed_method}の「前提条件の検証」では，LLMを用いて，生成されたアクションステップを実行するための前提条件を，現在の状況が満たしているかどうかを検証する．さらに，前提条件を満たしていなかった場合には，満たされていない前提条件を特定し，それに基づいてアクションステップの再生成を行う．一連のプロセスの概要を~\ref{Precheck}に示す．
 
-初めに，Listing~\ref{prompt3}の環境知識，判定指示，前提条件文を一つのuserメッセージで与える．この呼び出しにsystemメッセージは付けない．前提条件文は\texttt{precondition.json}から操作名をキーとして選び，対象名・IDを代入する．公開コードは出力に大文字小文字を区別した部分文字列``Yes''が含まれれば充足とし，それ以外は違反条件の特定へ進む．厳密な二値応答の検証ではない．違反条件の特定には判定時のuser入力とassistant出力を履歴として与え，Listing~\ref{prompt4}の問い合わせを追加する．実際の連結では``Output only that.''と条件文の間に改行を追加しない．
+初めに，Listing~\ref{prompt3}の環境知識，判定指示，前提条件文を一つのuserメッセージで与える．この呼び出しにsystemメッセージは付けない．前提条件文は\texttt{precondition.\\json}から操作名をキーとして選び，対象名・IDを代入する．公開コードは出力に大文字小文字を区別した部分文字列``Yes''が含まれれば充足とし，それ以外は違反条件の特定へ進む．厳密な二値応答の検証ではない．違反条件の特定には判定時のuser入力とassistant出力を履歴として与え，Listing~\ref{prompt4}の問い合わせを追加する．実際の連結では``Output only that.''と条件文の間に改行を追加しない．
 
 条件辞書がJSON形式で保存されていることと，条件をコードで真偽評価することは異なる．本節の提案手法はLLM判定であり，\ref{sec5.additional}のC2／C5で用いる記号検証と診断用ラベル生成は比較条件と診断用評価の仕様である．また，判定応答と未充足条件の応答は別の要求であり，説明内容を評価する際にも区別する（\ref{sec5.review}）．
 
@@ -161,7 +160,7 @@ Step n:
 
 
 \subsubsection{呼び出しごとの入力と履歴}\label{sec4.prompt_calls}
-表\ref{tab:prompt_calls}にrole・入力・履歴・分岐をまとめる．通常の未完了周回におけるLLM呼び出しは，検証なしで2回，検証を通過すれば3回，違反条件の特定と再生成まで進めば5回である．操作名が条件辞書にない場合は条件判定・違反特定を経ず再生成するため3回となる．最初の完了判定で終了する周回は1回である．
+\ref{tab:prompt_calls}にrole・入力・履歴・分岐をまとめる．通常の未完了周回におけるLLM呼び出しは，検証なしで2回，検証を通過すれば3回，違反条件の特定と再生成まで進めば5回である．操作名が条件辞書にない場合は条件判定・違反特定を経ず再生成するため3回となる．最初の完了判定で終了する周回は1回である．
 
 \begin{table*}[tb]
 \caption{各呼び出しの役割・入力・履歴と分岐}\label{tab:prompt_calls}
@@ -246,12 +245,13 @@ VHは，高レベルのコマンドが提供されているのが特徴的であ
 
 VHは，仮想家庭内で活動をシミュレートすることを目的としたシミュレータである．VHの環境は，JSON形式のグラフ構造として表されている．環境内に存在するオブジェクトのリストを``nodes''キーの値として記述し，部屋や物，またそれらに関する識別番号，位置座標，物の状態といったセマンティックデータを定義している．また，``nodes''キーの値として記述された各オブジェクトの識別番号を指定し，二つのオブジェクトの関係のリストを``edges''キーの値として定義している，
 
-VHでは，一連のアクションステップを記述したアクションスクリプトに基づいて，エージェントを行動させることができる．各ステップは操作，対象名，対象IDで構成される（例：[WALK] $\langle livingroom\rangle$ (336)）．公開された\texttt{precondition.json}は8操作の自然言語条件を保持する．例えばSWITCHONでは対象への近接とOFF状態，PUTINでは対象物の保持，配置先への近接，配置先がCLOSEDでないことを要求する．全条件を表\ref{tab:condition_source_scope}に示す．
+VHでは，一連のアクションステップを記述したアクションスクリプトに基づいて，エージェントを行動させることができる．各ステップは操作，対象名，対象IDで構成される（例：[WALK] $\langle livingroom\rangle$ (336)）．公開された\texttt{precondition.json}は8操作の自然言語条件を保持する．例えばSWITCHONでは対象への近接とOFF状態，PUTINでは対象物の保持，配置先への近接，配置先がCLOSEDでないことを要求する．全条件を\ref{tab:condition_source_scope}に示す．
 
-前提条件辞書は，以下に示す公式資料を基に，操作ごとの前提条件を自然言語の条件文として手作業で作成した．参照資料には，VH v2.3の公式Actions文書\footnote{\url{http://virtual-home.org/documentation/master/kb/actions.html}}と，公式リポジトリの\texttt{resources}\footnote{\url{https://github.com/xavierpuigf/virtualhome/tree/master/virtualhome/resources}}を用いた．Actions文書は各操作の引数，前提条件，実行後の変化を示し，\texttt{resources}は物体の属性と取り得る状態を示す．本実装では，近接，左右の手による保持，ON／OFF，OPEN／CLOSEDを操作別の固定した自然言語条件として\texttt{precondition.json}に保持し，対象名・IDを代入してLLMへ提示する．例えばPUTINの保持・配置先への近接・配置先がCLOSEDでないという3条件は，同文書のPutInに対応する．GRABの非保持条件は公開Pythonグラフ実行器の重複把持検査とも照合した．各操作の採用条件と公式資料との対応を表\ref{tab:condition_source_scope}に示す．
+前提条件の説明と条件文の照合には，VH v2.3の公式Actions文書\footnote{\url{http://virtual-home.org/documentation/master/kb/actions.html}}と，公式リポジトリの\texttt{resources}\footnote{\url{https://github.com/xavierpuigf/virtualhome/tree/master/virtualhome/resources}}を参照資料として用いた．Actions文書は各操作の引数，前提条件，実行後の変化を示し，\texttt{resources}は物体の属性と取り得る状態を示す．本実装では，近接，左右の手による保持，ON／OFF，OPEN／CLOSEDを操作別の固定した自然言語条件として\texttt{precondition.json}に保持し，対象名・IDを代入してLLMへ提示する．例えばPUTINの保持・配置先への近接・配置先がCLOSEDでないという3条件は，同文書のPutInに対応する．GRABの非保持条件は公開Pythonグラフ実行器の重複把持検査とも照合した．各操作の採用条件と公式資料との対応を\ref{tab:condition_source_scope}に示す．
 
 \subsubsection{公式資料と前提条件辞書の対応}\label{sec4.condition_sources}
-表\ref{tab:condition_source_scope}に8操作・16条件を示す．2026年9月8日に公式資料と照合し，リポジトリの固定版\texttt{58970fd80951c2eaa1af713e0917d1a105353ad8}を参照した．条件文は操作名で選び，空白区切りの操作文字列が5トークンならObject1／Object2に，それ以外ならObjectに対象名・IDを代入する．
+\ref{tab:condition_source_scope}に8操作・16条件を示す．
+条件文は操作名で選び，空白区切りの操作文字列が5トークンならObject1／Object2に，それ以外ならObjectに対象名・IDを代入する．
 
 \begin{table*}[tb]
 \caption{8操作の前提条件辞書と公式資料の対応}\label{tab:condition_source_scope}
@@ -272,4 +272,4 @@ PUTIN & 対象物を保持し，配置先に近接し，配置先がCLOSEDでな
 \end{tabular}
 \end{table*}
 
-\texttt{resources/properties\_data\_unity.json}はUnity側の物体属性，\texttt{properties\_data.json}はPythonグラフ実行器側の属性，\texttt{object\_states.json}は物体が取り得る状態の確認に用いた．例えばUnity側ではlightswitchに\texttt{HAS\_SWITCH}，fridgeに\texttt{CAN\_OPEN}と\texttt{CONTAINERS}，plumに\texttt{GRABBABLE}が定義されている．状態資料にはlightswitchのON／OFFとfridgeのOPEN／CLOSEDが含まれる．GRABの非保持条件の補足照合に用いた公開\texttt{execution.py}は実行履歴の把持記録を検査し，本辞書は左右の保持関係を用いる．各試行の現在状態は実行時グラフから抽出し，実行成否はVHの応答で評価する．資料と各条件の対応は\path{Paper/revision-completion/Precondition-Sources.md}に記録した．
+\texttt{resources/properties\_data\_unity.json}はUnity側の物体属性，\texttt{properties\_data.json}はPythonグラフ実行器側の属性，\texttt{object\_states.json}は物体が取り得る状態の確認に用いた．例えばUnity側ではlightswitchに\texttt{HAS\_SWITCH}，fridgeに\texttt{CAN\_OPEN}と\texttt{CONTAINERS}，plumに\texttt{GRABBABLE}が定義されている．状態資料にはlightswitchのON／OFFとfridgeのOPEN／CLOSEDが含まれる．GRABの非保持条件の補足照合に用いた公開\texttt{execution.py}は実行履歴の把持記録を検査し，本辞書は左右の保持関係を用いる．各試行の現在状態は実行時グラフから抽出し，実行成否はVHの応答で評価する．

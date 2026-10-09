@@ -1,0 +1,254 @@
+[
+  {
+    "participant_id": "P01",
+    "position": 1,
+    "phase": "practice",
+    "task_code": "W01"
+  },
+  {
+    "participant_id": "P01",
+    "position": 2,
+    "phase": "practice",
+    "task_code": "W02"
+  },
+  {
+    "participant_id": "P01",
+    "position": 3,
+    "phase": "main",
+    "task_code": "T01"
+  },
+  {
+    "participant_id": "P01",
+    "position": 4,
+    "phase": "main",
+    "task_code": "T07"
+  },
+  {
+    "participant_id": "P01",
+    "position": 5,
+    "phase": "main",
+    "task_code": "T02"
+  },
+  {
+    "participant_id": "P01",
+    "position": 6,
+    "phase": "main",
+    "task_code": "T11"
+  },
+  {
+    "participant_id": "P01",
+    "position": 7,
+    "phase": "main",
+    "task_code": "T03"
+  },
+  {
+    "participant_id": "P01",
+    "position": 8,
+    "phase": "main",
+    "task_code": "T08"
+  },
+  {
+    "participant_id": "P01",
+    "position": 9,
+    "phase": "main",
+    "task_code": "T06"
+  },
+  {
+    "participant_id": "P01",
+    "position": 10,
+    "phase": "main",
+    "task_code": "T10"
+  },
+  {
+    "participant_id": "P01",
+    "position": 11,
+    "phase": "main",
+    "task_code": "T04"
+  },
+  {
+    "participant_id": "P01",
+    "position": 12,
+    "phase": "main",
+    "task_code": "T09"
+  },
+  {
+    "participant_id": "P01",
+    "position": 13,
+    "phase": "main",
+    "task_code": "T05"
+  },
+  {
+    "participant_id": "P01",
+    "position": 14,
+    "phase": "main",
+    "task_code": "T12"
+  },
+  {
+    "participant_id": "P02",
+    "position": 1,
+    "phase": "practice",
+    "task_code": "W01"
+  },
+  {
+    "participant_id": "P02",
+    "position": 2,
+    "phase": "practice",
+    "task_code": "W02"
+  },
+  {
+    "participant_id": "P02",
+    "position": 3,
+    "phase": "main",
+    "task_code": "T03"
+  },
+  {
+    "participant_id": "P02",
+    "position": 4,
+    "phase": "main",
+    "task_code": "T08"
+  },
+  {
+    "participant_id": "P02",
+    "position": 5,
+    "phase": "main",
+    "task_code": "T06"
+  },
+  {
+    "participant_id": "P02",
+    "position": 6,
+    "phase": "main",
+    "task_code": "T10"
+  },
+  {
+    "participant_id": "P02",
+    "position": 7,
+    "phase": "main",
+    "task_code": "T04"
+  },
+  {
+    "participant_id": "P02",
+    "position": 8,
+    "phase": "main",
+    "task_code": "T09"
+  },
+  {
+    "participant_id": "P02",
+    "position": 9,
+    "phase": "main",
+    "task_code": "T05"
+  },
+  {
+    "participant_id": "P02",
+    "position": 10,
+    "phase": "main",
+    "task_code": "T12"
+  },
+  {
+    "participant_id": "P02",
+    "position": 11,
+    "phase": "main",
+    "task_code": "T01"
+  },
+  {
+    "participant_id": "P02",
+    "position": 12,
+    "phase": "main",
+    "task_code": "T07"
+  },
+  {
+    "participant_id": "P02",
+    "position": 13,
+    "phase": "main",
+    "task_code": "T02"
+  },
+  {
+    "participant_id": "P02",
+    "position": 14,
+    "phase": "main",
+    "task_code": "T11"
+  },
+  {
+    "participant_id": "P03",
+    "position": 1,
+    "phase": "practice",
+    "task_code": "W01"
+  },
+  {
+    "participant_id": "P03",
+    "position": 2,
+    "phase": "practice",
+    "task_code": "W02"
+  },
+  {
+    "participant_id": "P03",
+    "position": 3,
+    "phase": "main",
+    "task_code": "T04"
+  },
+  {
+    "participant_id": "P03",
+    "position": 4,
+    "phase": "main",
+    "task_code": "T09"
+  },
+  {
+    "participant_id": "P03",
+    "position": 5,
+    "phase": "main",
+    "task_code": "T05"
+  },
+  {
+    "participant_id": "P03",
+    "position": 6,
+    "phase": "main",
+    "task_code": "T12"
+  },
+  {
+    "participant_id": "P03",
+    "position": 7,
+    "phase": "main",
+    "task_code": "T01"
+  },
+  {
+    "participant_id": "P03",
+    "position": 8,
+    "phase": "main",
+    "task_code": "T07"
+  },
+  {
+    "participant_id": "P03",
+    "position": 9,
+    "phase": "main",
+    "task_code": "T02"
+  },
+  {
+    "participant_id": "P03",
+    "position": 10,
+    "phase": "main",
+    "task_code": "T11"
+  },
+  {
+    "participant_id": "P03",
+    "position": 11,
+    "phase": "main",
+    "task_code": "T03"
+  },
+  {
+    "participant_id": "P03",
+    "position": 12,
+    "phase": "main",
+    "task_code": "T08"
+  },
+  {
+    "participant_id": "P03",
+    "position": 13,
+    "phase": "main",
+    "task_code": "T06"
+  },
+  {
+    "participant_id": "P03",
+    "position": 14,
+    "phase": "main",
+    "task_code": "T10"
+  }
+]

@@ -1,0 +1,15 @@
+﻿participant_id,position,phase,task_code
+P02,1,practice,W01
+P02,2,practice,W02
+P02,3,main,T03
+P02,4,main,T08
+P02,5,main,T06
+P02,6,main,T10
+P02,7,main,T04
+P02,8,main,T09
+P02,9,main,T05
+P02,10,main,T12
+P02,11,main,T01
+P02,12,main,T07
+P02,13,main,T02
+P02,14,main,T11

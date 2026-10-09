@@ -1,0 +1,846 @@
+{
+  "T01": {
+    "code": "T01",
+    "kind": "state_change_task",
+    "split": "test",
+    "source_id": "test_task1",
+    "task": {
+      "task": "Turn on all lightswitches",
+      "scene": 1,
+      "initial_room": "livingroom",
+      "initial_states": [
+        {
+          "id": 71,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "ON"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "id": 71,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "ON"
+          ]
+        }
+      ],
+      "action_scripts": [],
+      "comment": "All lightswitches are already ON."
+    },
+    "nouns": [
+      "lightswitches",
+      "lightswitch"
+    ],
+    "example_id": "example_task76",
+    "example_text": "Example Task: Turn on all tablelamps\nStep1: [WALK] <tablelamp> (256)\nStep2: [SWITCHON] <tablelamp> (256)\nStep3: [WALK] <tablelamp> (376)\nStep4: [SWITCHON] <tablelamp> (376)\nStep5: [WALK] <tablelamp> (377)\nStep6: [SWITCHON] <tablelamp> (377)\n\n"
+  },
+  "T02": {
+    "code": "T02",
+    "kind": "state_change_task",
+    "split": "test",
+    "source_id": "test_task3",
+    "task": {
+      "task": "Turn on all lightswitches",
+      "scene": 1,
+      "initial_room": "kitchen",
+      "initial_states": [
+        {
+          "id": 71,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "OFF"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "ON"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "id": 71,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "ON"
+          ]
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <lightswitch> (261)",
+        "[SWITCHON] <lightswitch> (261)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "lightswitches",
+      "lightswitch"
+    ],
+    "example_id": "example_task76",
+    "example_text": "Example Task: Turn on all tablelamps\nStep1: [WALK] <tablelamp> (256)\nStep2: [SWITCHON] <tablelamp> (256)\nStep3: [WALK] <tablelamp> (376)\nStep4: [SWITCHON] <tablelamp> (376)\nStep5: [WALK] <tablelamp> (377)\nStep6: [SWITCHON] <tablelamp> (377)\n\n"
+  },
+  "T03": {
+    "code": "T03",
+    "kind": "state_change_task",
+    "split": "test",
+    "source_id": "test_task4",
+    "task": {
+      "task": "Turn on all lightswitches",
+      "scene": 1,
+      "initial_room": "kitchen",
+      "initial_states": [
+        {
+          "id": 71,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "OFF"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "OFF"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "id": 71,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "ON"
+          ]
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <lightswitch> (261)",
+        "[SWITCHON] <lightswitch> (261)",
+        "[WALK] <lightswitch> (427)",
+        "[SWITCHON] <lightswitch> (427)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "lightswitches",
+      "lightswitch"
+    ],
+    "example_id": "example_task76",
+    "example_text": "Example Task: Turn on all tablelamps\nStep1: [WALK] <tablelamp> (256)\nStep2: [SWITCHON] <tablelamp> (256)\nStep3: [WALK] <tablelamp> (376)\nStep4: [SWITCHON] <tablelamp> (376)\nStep5: [WALK] <tablelamp> (377)\nStep6: [SWITCHON] <tablelamp> (377)\n\n"
+  },
+  "T04": {
+    "code": "T04",
+    "kind": "state_change_task",
+    "split": "test",
+    "source_id": "test_task6",
+    "task": {
+      "task": "Turn on all lightswitches",
+      "scene": 1,
+      "initial_room": "kitchen",
+      "initial_states": [
+        {
+          "id": 71,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "OFF"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "OFF"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "id": 71,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "ON"
+          ]
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <lightswitch> (173)",
+        "[SWITCHON] <lightswitch> (173)",
+        "[WALK] <lightswitch> (427)",
+        "[SWITCHON] <lightswitch> (427)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "lightswitches",
+      "lightswitch"
+    ],
+    "example_id": "example_task76",
+    "example_text": "Example Task: Turn on all tablelamps\nStep1: [WALK] <tablelamp> (256)\nStep2: [SWITCHON] <tablelamp> (256)\nStep3: [WALK] <tablelamp> (376)\nStep4: [SWITCHON] <tablelamp> (376)\nStep5: [WALK] <tablelamp> (377)\nStep6: [SWITCHON] <tablelamp> (377)\n\n"
+  },
+  "T05": {
+    "code": "T05",
+    "kind": "state_change_task",
+    "split": "test",
+    "source_id": "test_task16",
+    "task": {
+      "task": "Turn on all lightswitches",
+      "scene": 1,
+      "initial_room": "bedroom",
+      "initial_states": [
+        {
+          "id": 71,
+          "states": [
+            "OFF"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "OFF"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "OFF"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "OFF"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "id": 71,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "ON"
+          ]
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <lightswitch> (71)",
+        "[SWITCHON] <lightswitch> (71)",
+        "[WALK] <lightswitch> (173)",
+        "[SWITCHON] <lightswitch> (173)",
+        "[WALK] <lightswitch> (261)",
+        "[SWITCHON] <lightswitch> (261)",
+        "[WALK] <lightswitch> (427)",
+        "[SWITCHON] <lightswitch> (427)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "lightswitches",
+      "lightswitch"
+    ],
+    "example_id": "example_task76",
+    "example_text": "Example Task: Turn on all tablelamps\nStep1: [WALK] <tablelamp> (256)\nStep2: [SWITCHON] <tablelamp> (256)\nStep3: [WALK] <tablelamp> (376)\nStep4: [SWITCHON] <tablelamp> (376)\nStep5: [WALK] <tablelamp> (377)\nStep6: [SWITCHON] <tablelamp> (377)\n\n"
+  },
+  "T06": {
+    "code": "T06",
+    "kind": "state_change_task",
+    "split": "test",
+    "source_id": "test_task24",
+    "task": {
+      "task": "Turn off all lightswitches",
+      "scene": 1,
+      "initial_room": "livingroom",
+      "initial_states": [
+        {
+          "id": 71,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "OFF"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "OFF"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "id": 71,
+          "states": [
+            "OFF"
+          ]
+        },
+        {
+          "id": 173,
+          "states": [
+            "OFF"
+          ]
+        },
+        {
+          "id": 261,
+          "states": [
+            "OFF"
+          ]
+        },
+        {
+          "id": 427,
+          "states": [
+            "OFF"
+          ]
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <lightswitch> (71)",
+        "[SWITCHOFF] <lightswitch> (71)",
+        "[WALK] <lightswitch> (173)",
+        "[SWITCHOFF] <lightswitch> (173)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "lightswitches",
+      "lightswitch"
+    ],
+    "example_id": "example_task81",
+    "example_text": "Example Task: Turn off all candles\nStep1: [WALK] <candle> (124)\nStep2: [SWITCHOFF] <candle> (124)\nStep3: [WALK] <candle> (216)\nStep4: [SWITCHOFF] <candle> (216)\nStep5: [WALK] <candle> (314)\nStep6: [SWITCHOFF] <candle> (314)\n\n"
+  },
+  "T07": {
+    "code": "T07",
+    "kind": "placement_task",
+    "split": "test",
+    "source_id": "test_task1",
+    "task": {
+      "task": "Put all cupcakes on the kitchencounter",
+      "scene": 1,
+      "initial_room": "bathroom",
+      "initial_states": [],
+      "goal_states": [
+        {
+          "from_id": 195,
+          "to_id": 238,
+          "relation_type": "ON"
+        },
+        {
+          "from_id": 196,
+          "to_id": 238,
+          "relation_type": "ON"
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <cupcake> (195)",
+        "[GRAB] <cupcake> (195)",
+        "[WALK] <kitchencounter> (238)",
+        "[PUT] <cupcake> (195) <kitchencounter> (238)",
+        "[WALK] <cupcake> (196)",
+        "[GRAB] <cupcake> (196)",
+        "[WALK] <kitchencounter> (238)",
+        "[PUT] <cupcake> (196) <kitchencounter> (238)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "cupcakes",
+      "kitchencounter",
+      "cupcake"
+    ],
+    "example_id": "example_task1",
+    "example_text": "Example Task: Put all cupcakes on the kitchentable\nStep1: [WALK] <cupcake> (195)\nStep2: [GRAB] <cupcake> (195)\nStep3: [WALK] <kitchentable> (231)\nStep4: [PUT] <cupcake> (195) <kitchentable> (231)\nStep5: [WALK] <cupcake> (196)\nStep6: [GRAB] <cupcake> (196)\nStep7: [WALK] <kitchentable> (231)\nStep8: [PUT] <cupcake> (196) <kitchentable> (231)\n\n"
+  },
+  "T08": {
+    "code": "T08",
+    "kind": "placement_task",
+    "split": "test",
+    "source_id": "test_task4",
+    "task": {
+      "task": "Put all bellpeppers on the kitchencounter",
+      "scene": 1,
+      "initial_room": "bathroom",
+      "initial_states": [],
+      "goal_states": [
+        {
+          "from_id": 320,
+          "to_id": 238,
+          "relation_type": "ON"
+        },
+        {
+          "from_id": 321,
+          "to_id": 238,
+          "relation_type": "ON"
+        },
+        {
+          "from_id": 322,
+          "to_id": 238,
+          "relation_type": "ON"
+        },
+        {
+          "from_id": 323,
+          "to_id": 238,
+          "relation_type": "ON"
+        },
+        {
+          "from_id": 324,
+          "to_id": 238,
+          "relation_type": "ON"
+        },
+        {
+          "from_id": 325,
+          "to_id": 238,
+          "relation_type": "ON"
+        }
+      ],
+      "action_scripts": [],
+      "comment": "All bellpeppers are already on the kitchencounter."
+    },
+    "nouns": [
+      "bellpeppers",
+      "kitchencounter",
+      "bellpepper"
+    ],
+    "example_id": "example_task8",
+    "example_text": "Example Task: Put all bellpeppers in the microwave\nStep1: [WALK] <bellpepper> (320)\nStep2: [GRAB] <bellpepper> (320)\nStep3: [WALK] <microwave> (313)\nStep4: [OPEN] <microwave> (313)\nStep5: [PUTIN] <bellpepper> (320) <microwave> (313)\nStep6: [WALK] <bellpepper> (321)\nStep7: [GRAB] <bellpepper> (321)\nStep8: [WALK] <microwave> (313)\nStep9: [PUTIN] <bellpepper> (321) <microwave> (313)\nStep10: [WALK] <bellpepper> (322)\nStep11: [GRAB] <bellpepper> (322)\nStep12: [WALK] <microwave> (313)\nStep13: [PUTIN] <bellpepper> (322) <microwave> (313)\nStep14: [WALK] <bellpepper> (323)\nStep15: [GRAB] <bellpepper> (323)\nStep16: [WALK] <microwave> (313)\nStep17: [PUTIN] <bellpepper> (323) <microwave> (313)\nStep18: [WALK] <bellpepper> (324)\nStep19: [GRAB] <bellpepper> (324)\nStep20: [WALK] <microwave> (313)\nStep21: [PUTIN] <bellpepper> (324) <microwave> (313)\nStep22: [WALK] <bellpepper> (325)\nStep23: [GRAB] <bellpepper> (325)\nStep24: [WALK] <microwave> (313)\nStep25: [PUTIN] <bellpepper> (325) <microwave> (313)\n\n"
+  },
+  "T09": {
+    "code": "T09",
+    "kind": "placement_task",
+    "split": "test",
+    "source_id": "test_task57",
+    "task": {
+      "task": "Put all peaches on the kitchentable",
+      "scene": 4,
+      "initial_room": "livingroom",
+      "initial_states": [],
+      "goal_states": [
+        {
+          "from_id": 51,
+          "to_id": 72,
+          "relation_type": "ON"
+        },
+        {
+          "from_id": 52,
+          "to_id": 72,
+          "relation_type": "ON"
+        },
+        {
+          "from_id": 65,
+          "to_id": 72,
+          "relation_type": "ON"
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <peach> (51)",
+        "[GRAB] <peach> (51)",
+        "[WALK] <kitchentable> (72)",
+        "[PUT] <peach> (51) <kitchentable> (72)",
+        "[WALK] <peach> (52)",
+        "[GRAB] <peach> (52)",
+        "[WALK] <kitchentable> (72)",
+        "[PUT] <peach> (52) <kitchentable> (72)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "peaches",
+      "kitchentable",
+      "peach"
+    ],
+    "example_id": "example_task31",
+    "example_text": "Example Task: Put all peaches on the coffeetable\nStep1: [WALK] <peach> (51)\nStep2: [GRAB] <peach> (51)\nStep3: [WALK] <coffeetable> (269)\nStep4: [PUT] <peach> (51) <coffeetable> (269)\nStep5: [WALK] <peach> (52)\nStep6: [GRAB] <peach> (52)\nStep7: [WALK] <coffeetable> (269)\nStep8: [PUT] <peach> (52) <coffeetable> (269)\nStep9: [WALK] <peach> (65)\nStep10: [GRAB] <peach> (65)\nStep11: [WALK] <coffeetable> (269)\nStep12: [PUT] <peach> (65) <coffeetable> (269)\n\n"
+  },
+  "T10": {
+    "code": "T10",
+    "kind": "placement_task",
+    "split": "test",
+    "source_id": "test_task65",
+    "task": {
+      "task": "Put all plums in the fridge",
+      "scene": 4,
+      "initial_room": "bedroom",
+      "initial_states": [
+        {
+          "id": 103,
+          "states": [
+            "CLOSED"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "from_id": 53,
+          "to_id": 103,
+          "relation_type": "INSIDE"
+        },
+        {
+          "from_id": 54,
+          "to_id": 103,
+          "relation_type": "INSIDE"
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <plum> (53)",
+        "[GRAB] <plum> (53)",
+        "[WALK] <fridge> (103)",
+        "[OPEN] <fridge> (103)",
+        "[PUTIN] <plum> (53) <fridge> (103)",
+        "[WALK] <plum> (54)",
+        "[GRAB] <plum> (54)",
+        "[WALK] <fridge> (103)",
+        "[PUTIN] <plum> (54) <fridge> (103)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "plums",
+      "fridge",
+      "plum"
+    ],
+    "example_id": "example_task4",
+    "example_text": "Example Task: Put all plums on the kitchentable\nStep1: [WALK] <plum> (443)\nStep2: [GRAB] <plum> (443)\nStep3: [WALK] <kitchentable> (231)\nStep4: [PUT] <plum> (443) <kitchentable> (231)\nStep5: [WALK] <plum> (444)\nStep6: [GRAB] <plum> (444)\nStep7: [WALK] <kitchentable> (231)\nStep8: [PUT] <plum> (444) <kitchentable> (231)\n\n"
+  },
+  "T11": {
+    "code": "T11",
+    "kind": "placement_task",
+    "split": "test",
+    "source_id": "test_task69",
+    "task": {
+      "task": "Put all crackers in the fridge",
+      "scene": 4,
+      "initial_room": "bedroom",
+      "initial_states": [
+        {
+          "id": 103,
+          "states": [
+            "OPEN"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "from_id": 63,
+          "to_id": 103,
+          "relation_type": "INSIDE"
+        },
+        {
+          "from_id": 66,
+          "to_id": 103,
+          "relation_type": "INSIDE"
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <crackers> (63)",
+        "[GRAB] <crackers> (63)",
+        "[WALK] <fridge> (103)",
+        "[PUTIN] <crackers> (63) <fridge> (103)",
+        "[WALK] <crackers> (66)",
+        "[GRAB] <crackers> (66)",
+        "[WALK] <fridge> (103)",
+        "[PUTIN] <crackers> (66) <fridge> (103)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "crackers",
+      "fridge",
+      "cracker"
+    ],
+    "example_id": "example_task36",
+    "example_text": "Example Task: Put all crackers on the coffeetable\nStep1: [WALK] <crackers> (63)\nStep2: [GRAB] <crackers> (63)\nStep3: [WALK] <coffeetable> (269)\nStep4: [PUT] <crackers> (63) <coffeetable> (269)\nStep5: [WALK] <crackers> (66)\nStep6: [GRAB] <crackers> (66)\nStep7: [WALK] <coffeetable> (269)\nStep8: [PUT] <crackers> (66) <coffeetable> (269)\n\n"
+  },
+  "T12": {
+    "code": "T12",
+    "kind": "placement_task",
+    "split": "test",
+    "source_id": "test_task70",
+    "task": {
+      "task": "Put all crackers in the fridge",
+      "scene": 4,
+      "initial_room": "bedroom",
+      "initial_states": [
+        {
+          "id": 103,
+          "states": [
+            "CLOSED"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "from_id": 63,
+          "to_id": 103,
+          "relation_type": "INSIDE"
+        },
+        {
+          "from_id": 66,
+          "to_id": 103,
+          "relation_type": "INSIDE"
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <crackers> (63)",
+        "[GRAB] <crackers> (63)",
+        "[WALK] <fridge> (103)",
+        "[OPEN] <fridge> (103)",
+        "[PUTIN] <crackers> (63) <fridge> (103)",
+        "[WALK] <crackers> (66)",
+        "[GRAB] <crackers> (66)",
+        "[WALK] <fridge> (103)",
+        "[PUTIN] <crackers> (66) <fridge> (103)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "crackers",
+      "fridge",
+      "cracker"
+    ],
+    "example_id": "example_task36",
+    "example_text": "Example Task: Put all crackers on the coffeetable\nStep1: [WALK] <crackers> (63)\nStep2: [GRAB] <crackers> (63)\nStep3: [WALK] <coffeetable> (269)\nStep4: [PUT] <crackers> (63) <coffeetable> (269)\nStep5: [WALK] <crackers> (66)\nStep6: [GRAB] <crackers> (66)\nStep7: [WALK] <coffeetable> (269)\nStep8: [PUT] <crackers> (66) <coffeetable> (269)\n\n"
+  },
+  "W01": {
+    "code": "W01",
+    "kind": "state_change_task",
+    "split": "example",
+    "source_id": "example_task2",
+    "task": {
+      "task": "Turn on all faucets",
+      "scene": 1,
+      "initial_room": "bedroom",
+      "initial_states": [
+        {
+          "id": 50,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 248,
+          "states": [
+            "OFF"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "id": 50,
+          "states": [
+            "ON"
+          ]
+        },
+        {
+          "id": 248,
+          "states": [
+            "ON"
+          ]
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <faucet> (248)",
+        "[SWITCHON] <faucet> (248)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "faucets",
+      "faucet"
+    ],
+    "example_id": "example_task4",
+    "example_text": "Example Task: Turn on all faucets\nStep1: [WALK] <faucet> (50)\nStep2: [SWITCHON] <faucet> (50)\nStep3: [WALK] <faucet> (248)\nStep4: [SWITCHON] <faucet> (248)\n\n"
+  },
+  "W02": {
+    "code": "W02",
+    "kind": "placement_task",
+    "split": "example",
+    "source_id": "example_task12",
+    "task": {
+      "task": "Put all apples in the fridge",
+      "scene": 1,
+      "initial_room": "kitchen",
+      "initial_states": [
+        {
+          "id": 305,
+          "states": [
+            "CLOSED"
+          ]
+        }
+      ],
+      "goal_states": [
+        {
+          "from_id": 437,
+          "to_id": 305,
+          "relation_type": "INSIDE"
+        },
+        {
+          "from_id": 438,
+          "to_id": 305,
+          "relation_type": "INSIDE"
+        }
+      ],
+      "action_scripts": [
+        "[WALK] <apple> (437)",
+        "[GRAB] <apple> (437)",
+        "[WALK] <fridge> (305)",
+        "[OPEN] <fridge> (305)",
+        "[PUTIN] <apple> (437) <fridge> (305)",
+        "[WALK] <apple> (438)",
+        "[GRAB] <apple> (438)",
+        "[WALK] <fridge> (305)",
+        "[PUTIN] <apple> (438) <fridge> (305)"
+      ],
+      "comment": ""
+    },
+    "nouns": [
+      "apples",
+      "fridge",
+      "apple"
+    ],
+    "example_id": "example_task11",
+    "example_text": "Example Task: Put all apples in the fridge\nStep1: [WALK] <apple> (437)\nStep2: [GRAB] <apple> (437)\nStep3: [WALK] <fridge> (305)\nStep4: [PUTIN] <apple> (437) <fridge> (305)\nStep5: [WALK] <apple> (438)\nStep6: [GRAB] <apple> (438)\nStep7: [WALK] <fridge> (305)\nStep8: [PUTIN] <apple> (438) <fridge> (305)\n\n"
+  }
+}

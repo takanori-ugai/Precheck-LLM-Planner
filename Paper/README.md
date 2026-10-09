@@ -2,6 +2,10 @@
 
 [APPENDIX.md](APPENDIX.md) に旧付録の内容をまとめています。プロンプト・知識変換コード、実験条件、全30表、全618件のデータ網羅表、実入力例をMarkdownで閲覧できます。
 
+査読者B-4-2に対応する、3人・各12課題＋練習2課題の[VH不要の人間評価パッケージ](human-performance/offline/README.md)を用意しています。紙・ローカル端末で行動列を作成し、明示した状態更新規則で採点する方法です。実施者・評価者向け説明、課題票・回答票、採点・集計スクリプトを含みます。記号的な計画成功率を測る評価で、人間による実測は未実施です。[以前のVH実行版](human-performance/README.md)も保存しています。
+
+人間と同じ課題票・行動規則・40行動上限・採点器を使う[LLM追加比較実験](human-performance/llm-comparison/README.md)も用意しています。各モデル3セッション、各12課題＋練習2課題の設計、API実行・再開・人間との比較集計を含みます。2026-10-09に2モデル・計84課題分のAPI応答取得を完了し、[実測結果](human-performance/llm-comparison/Results.md)を保存しました。人間との比較は本試行の回答待ちです。
+
 ## 論文のビルド
 
 pLaTeX、pBibTeX、dvipdfmx、latexmk と、本文で使用する LaTeX パッケージが必要です。

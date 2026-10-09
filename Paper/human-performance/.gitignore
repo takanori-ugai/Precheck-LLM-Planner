@@ -1,0 +1,6 @@
+__pycache__/
+tests/__pycache__/
+sessions/
+calibration/
+summary/
+private/

@@ -1,0 +1,21 @@
+{
+  "version": "offline-symbolic-plan-v1",
+  "status": "prepared_not_run",
+  "participants": 3,
+  "main_per_person": 12,
+  "practice_per_person": 2,
+  "simulator_required": false,
+  "input": "explicit_object_table",
+  "response": "complete_plan_then_End",
+  "max_actions": 40,
+  "feedback": "practice_only",
+  "initial_close_to": null,
+  "initial_hands": "empty",
+  "source": "saved_pre_initialization_scene_graphs_plus_dataset_initial_states",
+  "changes_from_vh": [
+    "No geometry or physics",
+    "Symbolic rules and explicit properties supplied",
+    "Batch plan, no intermediate observations",
+    "Common 40-action cap, not 2L"
+  ]
+}

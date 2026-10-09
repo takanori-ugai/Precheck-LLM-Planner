@@ -1,15 +1,13 @@
 % Embodied AI
-@techreport{fikes1971planex,
-  title={Monitored Execution of Robot Plans Produced by STRIPS},
-  author={Fikes, Richard E.},
-  institution={Stanford Research Institute, Artificial Intelligence Group},
-  number={55},
-  year={1971},
-  month={April},
-  url={https://www.researchgate.net/publication/23815496_Monitored_execution_of_robot_plans_produced_by_STRIPS}
+@InProceedings{fikes1971planex,
+  author    = {Richard E. Fikes},
+  title     = {Monitored Execution of Robot Plans Produced by STRIPS},
+  booktitle = {Proceedings of the IFIP Congress},
+  year      = {1971},
+  pages     = {189--193}
 }
 
-@inproceedings{fox2006stability,
+@InProceedings{fox2006stability,
   title={Plan Stability: Replanning versus Plan Repair},
   author={Fox, Maria and Gerevini, Alfonso and Long, Derek and Serina, Ivan},
   booktitle={Proceedings of the International Conference on Automated Planning and Scheduling},
@@ -27,7 +25,8 @@
   volume={6},
   number={2},
   pages={230-244},
-  doi={10.1109/TETCI.2022.3141105}}
+  doi={10.1109/TETCI.2022.3141105}
+}
 
 @article{Hughes_2022,
 doi = {10.1088/1757-899X/1261/1/012001},
@@ -263,8 +262,7 @@ url={https://doi.org/10.1134/S1064562422060138}
   author={Huang, Wenlong and Abbeel, Pieter and Pathak, Deepak and Mordatch, Igor},
   booktitle={International Conference on Machine Learning},
   pages={9118--9147},
-  year={2022},
-  organization={PMLR}
+  year={2022}
 }
 
 @article{li2022pre,
@@ -344,12 +342,11 @@ url={https://doi.org/10.1134/S1064562422060138}
   author={Gramopadhye, Maitrey and Szafir, Daniel},
   booktitle={2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
   pages={3568--3575},
-  year={2023},
-  organization={IEEE}
+  year={2023}
 }
 
 @article{ahn2022can,
-  title={Do as i can, not as i say: Grounding language in robotic affordances},
+  title={Do As I can, Not As I Say: Grounding language in robotic affordances},
   author={Ahn, Michael and Brohan, Anthony and Brown, Noah and Chebotar, Yevgen and Cortes, Omar and David, Byron and Finn, Chelsea and Fu, Chuyuan and Gopalakrishnan, Keerthana and Hausman, Karol and others},
   journal={arXiv preprint arXiv:2204.01691},
   year={2022}
@@ -360,15 +357,19 @@ url={https://doi.org/10.1134/S1064562422060138}
   author={Singh, Ishika and Blukis, Valts and Mousavian, Arsalan and Goyal, Ankit and Xu, Danfei and Tremblay, Jonathan and Fox, Dieter and Thomason, Jesse and Garg, Animesh},
   booktitle={2023 IEEE International Conference on Robotics and Automation (ICRA)},
   pages={11523--11530},
-  year={2023},
-  organization={IEEE}
+  year={2023}
 }
 
-@article{rana2023sayplan,
-  title={Sayplan: Grounding large language models using 3d scene graphs for scalable task planning},
-  author={Rana, Krishan and Haviland, Jesse and Garg, Sourav and Abou-Chakra, Jad and Reid, Ian D and Suenderhauf, Niko},
-  journal={CoRR},
-  year={2023}
+@inproceedings{rana2023sayplan,
+  title={{SayPlan}: Grounding Large Language Models using {3D} Scene Graphs for Scalable Robot Task Planning},
+  author={Rana, Krishan and Haviland, Jesse and Garg, Sourav and Abou-Chakra, Jad and Reid, Ian and Suenderhauf, Niko},
+  booktitle={Proceedings of The 7th Conference on Robot Learning},
+  series={Proceedings of Machine Learning Research},
+  volume={229},
+  pages={23--72},
+  publisher={PMLR},
+  year={2023},
+  url={https://proceedings.mlr.press/v229/rana23a.html}
 }
 
 @article{liu2023reflect,
@@ -383,8 +384,130 @@ url={https://doi.org/10.1134/S1064562422060138}
   author={Raman, Shreyas Sundara and Cohen, Vanya and Idrees, Ifrah and Rosen, Eric and Mooney, Raymond and Tellex, Stefanie and Paulius, David},
   booktitle={2024 IEEE International Conference on Robotics and Automation (ICRA)},
   pages={14070--14077},
+  year={2024}
+}
+
+@inproceedings{choi2024lota,
+  title={LoTa-Bench: Benchmarking Language-oriented Task Planners for Embodied Agents},
+  author={Choi, Jae-Woo and Yoon, Youngwoo and Ong, Hyobin and Kim, Jaehong and Jang, Minsu},
+  booktitle={International Conference on Learning Representations},
   year={2024},
-  organization={IEEE}
+  url={https://proceedings.iclr.cc/paper_files/paper/2024/hash/e91fb65c6324a984ea9ef39a5b84af04-Abstract-Conference.html}
+}
+
+@inproceedings{su2024actplan,
+  title={ActPlan-1K: Benchmarking the Procedural Planning Ability of Visual Language Models in Household Activities},
+  author={Su, Ying and Ling, Zhan and Shi, Haochen and Cheng, Jiayang and Yim, Yauwai and Song, Yangqiu},
+  booktitle={Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing},
+  pages={14953--14965},
+  year={2024},
+  publisher={Association for Computational Linguistics},
+  doi={10.18653/v1/2024.emnlp-main.833},
+  url={https://aclanthology.org/2024.emnlp-main.833/}
+}
+
+@inproceedings{chen2026adapt,
+  title={{ADAPT}: Benchmarking Commonsense Planning under Unspecified Affordance Constraints},
+  author={Chen, Pei-An and Liang, Yong-Ching and Yeh, Jia-Fong and Su, Hung-Ting and Chen, Yi-Ting and Sun, Min and Hsu, Winston H.},
+  booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={24188--24206},
+  year={2026},
+  publisher={Association for Computational Linguistics},
+  doi={10.18653/v1/2026.acl-long.1109},
+  url={https://aclanthology.org/2026.acl-long.1109/}
+}
+
+@inproceedings{li2024muep,
+  title={MuEP: A Multimodal Benchmark for Embodied Planning with Foundation Models},
+  author={Li, Kanxue and Yu, Baosheng and Zheng, Qi and Zhan, Yibing and Zhang, Yuhui and Zhang, Tianle and Yang, Yijun and Chen, Yue and Sun, Lei and Cao, Qiong and Shen, Li and Li, Lusong and Tao, Dapeng and He, Xiaodong},
+  booktitle={Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence},
+  pages={129--138},
+  year={2024},
+  doi={10.24963/ijcai.2024/15},
+  url={https://www.ijcai.org/proceedings/2024/15}
+}
+
+@inproceedings{chang2025partnr,
+  title={PARTNR: A Benchmark for Planning and Reasoning in Embodied Multi-agent Tasks},
+  author={Chang, Matthew and Chhablani, Gunjan and Clegg, Alexander and Cote, Mikael Dallaire and Desai, Ruta and Hlavac, Michal and Karashchuk, Vladimir and Krantz, Jacob and Mottaghi, Roozbeh and Parashar, Priyam and Patki, Siddharth and Prasad, Ishita and Puig, Xavier and Rai, Akshara and Ramrakhya, Ram and Tran, Daniel and Truong, Joanne and Turner, John and Undersander, Eric and Yang, Tsung-Yen},
+  booktitle={International Conference on Learning Representations},
+  year={2025},
+  url={https://proceedings.iclr.cc/paper_files/paper/2025/hash/a3cf318fbeec1126da21e9185ae9908c-Abstract-Conference.html}
+}
+
+@inproceedings{grigorev2025verifyllm,
+  title={{VerifyLLM}: {LLM}-Based Pre-Execution Task Plan Verification for Robots},
+  author={Grigorev, Danil S. and Kovalev, Alexey K. and Panov, Aleksandr I.},
+  booktitle={2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year={2025},
+  doi={10.1109/IROS60139.2025.11246320},
+  url={https://doi.org/10.1109/IROS60139.2025.11246320}
+}
+
+% Sources added for sec2-new.tex; publication metadata checked 2026-10-09.
+@inproceedings{agarwal2025l3mp,
+  title={{L3M+P}: Lifelong Planning with Large Language Models},
+  author={Agarwal, Krish and Jiang, Yuqian and Hu, Jiaheng and Liu, Bo and Stone, Peter},
+  booktitle={2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year={2025},
+  doi={10.1109/IROS60139.2025.11247529},
+  url={https://www.cs.utexas.edu/~pstone/Papers/bib2html/b2hd-agarwal2025_l3mp.html}
+}
+
+@inproceedings{ekpo2026verigraph,
+  title={{VeriGraph}: Scene Graphs for Execution Verifiable Robot Planning},
+  author={Ekpo, Daniel and Levy, Mara and Suri, Saksham and Huynh, Chuong and Swaminathan, Archana and Shrivastava, Abhinav},
+  booktitle={Proceedings of the IEEE International Conference on Robotics and Automation (ICRA)},
+  year={2026},
+  url={https://verigraph-agent.github.io/}
+}
+
+@article{gauthier2026percepttwin,
+  title={{PerceptTwin}: Semantic Scene Reconstruction for Iterative {LLM} Planning and Verification},
+  author={Gauthier, Charlie and Morin, Sacha and Paull, Liam},
+  journal={arXiv preprint arXiv:2606.04226},
+  year={2026},
+  eprint={2606.04226},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  doi={10.48550/arXiv.2606.04226},
+  url={https://arxiv.org/abs/2606.04226v1},
+  note={Version 1, June 2026}
+}
+
+@article{wang2026gavel,
+  title={{GAVEL}: Graph World Models for Verified and Efficient Long-Horizon {LLM} Task Planning},
+  author={Wang, Ruiyang and Hsu, Hao-Lun and Mehta, Swarajh and Kim, Jiwoo and Dou, Zhihao and Pajic, Miroslav},
+  journal={arXiv preprint arXiv:2609.19315},
+  year={2026},
+  eprint={2609.19315},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  doi={10.48550/arXiv.2609.19315},
+  url={https://arxiv.org/abs/2609.19315v1},
+  note={Version 1, September 2026}
+}
+
+@inproceedings{li2024eai,
+  title={Embodied Agent Interface: Benchmarking {LLMs} for Embodied Decision Making},
+  author={Li, Manling and Zhao, Shiyu and Wang, Qineng and Wang, Kangrui and Zhou, Yu and Srivastava, Sanjana and Gokmen, Cem and Lee, Tony and Li, Li Erran and Zhang, Ruohan and Liu, Weiyu and Liang, Percy and Li, Fei-Fei and Mao, Jiayuan and Wu, Jiajun},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={37},
+  year={2024},
+  doi={10.52202/079017-3188},
+  url={https://proceedings.neurips.cc/paper_files/paper/2024/hash/b631da756d1573c24c9ba9c702fde5a9-Abstract-Datasets_and_Benchmarks_Track.html}
+}
+
+@inproceedings{yang2025embodiedbench,
+  title={{EmbodiedBench}: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents},
+  author={Yang, Rui and Chen, Hanyang and Zhang, Junyu and Zhao, Mark and Qian, Cheng and Wang, Kangrui and Wang, Qineng and Koripella, Teja Venkat and Movahedi, Marziyeh and Li, Manling and Ji, Heng and Zhang, Huan and Zhang, Tong},
+  booktitle={Proceedings of the 42nd International Conference on Machine Learning},
+  series={Proceedings of Machine Learning Research},
+  volume={267},
+  pages={70576--70631},
+  year={2025},
+  publisher={PMLR},
+  url={https://proceedings.mlr.press/v267/yang25f.html}
 }
 
 @inproceedings{yoneda2024statler,
@@ -392,8 +515,7 @@ url={https://doi.org/10.1134/S1064562422060138}
   author={Yoneda, Takuma and Fang, Jiading and Li, Peng and Zhang, Huanyu and Jiang, Tianchong and Lin, Shengjie and Picker, Ben and Yunis, David and Mei, Hongyuan and Walter, Matthew R},
   booktitle={2024 IEEE International Conference on Robotics and Automation (ICRA)},
   pages={15083--15091},
-  year={2024},
-  organization={IEEE}
+  year={2024}
 }
 
 % Language Models
@@ -503,8 +625,7 @@ url={https://doi.org/10.1134/S1064562422060138}
   author={Nakajima, Haru and Miura, Jun},
   booktitle={2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
   pages={4755--4762},
-  year={2024},
-  organization={IEEE}
+  year={2024}
 }
 
 @inproceedings{Aoyama2025,

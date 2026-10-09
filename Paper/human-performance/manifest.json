@@ -1,0 +1,22 @@
+{
+  "Analysis-Guide.md": "b6ae55b8444f0c0e523ea5183a37d539e11860f16218c2f109eb9de1f3110102",
+  "Operator-Guide.md": "d758eab103ed7ec43bfacf90256de025d3f512ed79b8ef96d2d3bfced9f56b51",
+  "Protocol.md": "fd6e43258a0473d21bbd266e150389c05e6795af8a5ce1b7d13398fd22adb5d4",
+  "README.md": "62db3507418aa64070d8cdb54c31a41c129e3de106741a4378cb5103f5e5d8e2",
+  "build_packet.py": "0ad7ca35d7fd7d449fab116770f7ab34ff1ce27b91be57a399a95f21e98f02f7",
+  "operator/design.json": "c94b2aee1808adc877821c98ae2784d26b65a19988b9538baeb601f421b98986",
+  "operator/historical_llm_context.csv": "dc85a424d7a2d2d2f53e398eb9b47313c841eff78a9dc631fc96d550cb33e19b",
+  "operator/participant_registry_blank.csv": "c23cb18ecc3b09d8db8ccf782c01dc089f4b765752071f274a08be7f25702de9",
+  "operator/reference_replay_blank.csv": "294f7b1d4130bb57c25193ca58c46e52d8846450d4de117cd7a88dac8897a372",
+  "operator/schedule.json": "10d25e6166b7089cd1331219ef2edba4c5b440bf3f6c0ee212637f67793db8c8",
+  "operator/selection.csv": "ce440a3b8c4429ae61a33fed79f950001080b8990dbc9a6254da61ab9ff8bb79",
+  "operator/session_results_blank.csv": "31286e228358a9382059adaa65dacb45b57ff1045dc6cdacfaedffe16c9e2ece",
+  "operator/source_manifest.json": "47f0ca3541ae12e9a0a5307da1e13c03f29822837ac620cd5697fc4e5df85fe9",
+  "operator/tasks.json": "68103cdce40a060a382a5624bc5cf6685951cf25354fd81930ec88c048e1bc66",
+  "participants/Instructions.md": "a0cd406b190f730b5ef9e12f2167d2d9e4484f27a97036a18c950a04665245a0",
+  "participants/P01_schedule.csv": "ed74e76614bd4d78c1dbe7fd45e57c8cf132b754606cd2e46f77957a188f1628",
+  "participants/P02_schedule.csv": "a56aea811ba374bb5fe8f95609777a660e557ea8c4de32af1f80be34286cf63d",
+  "participants/P03_schedule.csv": "648c450bded1e64fb772f4e1960fd4fc0a6ea23e76ae267ad609932857c04217",
+  "run_study.py": "97c97a48fc1ae6797d9bddc52d9885a4d6fbe7ae2206b7e4fba56e6637e71328",
+  "tests/test_study.py": "b3b1fe5ac1e4c0e5ecc46154f0360b023d062900dc32071ed11d977e2cdf8a65"
+}

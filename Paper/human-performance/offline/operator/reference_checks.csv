@@ -1,0 +1,15 @@
+﻿task_code,reference_length,symbolic_reference_success,first_error,original_scene,source_graph
+T01,0,True,,1,Paper/vh/fixed_initial/runs/placement_task_test_task1_reference_reference/graph_0001.json.gz
+T02,2,True,,1,Paper/vh/fixed_initial/runs/placement_task_test_task1_reference_reference/graph_0001.json.gz
+T03,4,True,,1,Paper/vh/fixed_initial/runs/placement_task_test_task1_reference_reference/graph_0001.json.gz
+T04,4,True,,1,Paper/vh/fixed_initial/runs/placement_task_test_task1_reference_reference/graph_0001.json.gz
+T05,8,True,,1,Paper/vh/fixed_initial/runs/placement_task_test_task1_reference_reference/graph_0001.json.gz
+T06,4,True,,1,Paper/vh/fixed_initial/runs/placement_task_test_task1_reference_reference/graph_0001.json.gz
+T07,8,True,,1,Paper/vh/fixed_initial/runs/placement_task_test_task1_reference_reference/graph_0001.json.gz
+T08,0,True,,1,Paper/vh/fixed_initial/runs/placement_task_test_task1_reference_reference/graph_0001.json.gz
+T09,8,True,,4,Paper/vh/fixed_initial/runs/placement_task_test_task65_reference_reference/graph_0001.json.gz
+T10,9,True,,4,Paper/vh/fixed_initial/runs/placement_task_test_task65_reference_reference/graph_0001.json.gz
+T11,8,True,,4,Paper/vh/fixed_initial/runs/placement_task_test_task65_reference_reference/graph_0001.json.gz
+T12,9,True,,4,Paper/vh/fixed_initial/runs/placement_task_test_task65_reference_reference/graph_0001.json.gz
+W01,2,True,,1,Paper/vh/fixed_initial/runs/placement_task_test_task1_reference_reference/graph_0001.json.gz
+W02,9,True,,1,Paper/vh/fixed_initial/runs/placement_task_test_task1_reference_reference/graph_0001.json.gz

@@ -1,0 +1,15 @@
+﻿participant_id,position,phase,task_code,instruction
+P01,1,practice,W01,Turn on all faucets
+P01,2,practice,W02,Put all apples in the fridge
+P01,3,main,T01,Turn on all lightswitches
+P01,4,main,T07,Put all cupcakes on the kitchencounter
+P01,5,main,T02,Turn on all lightswitches
+P01,6,main,T11,Put all crackers in the fridge
+P01,7,main,T03,Turn on all lightswitches
+P01,8,main,T08,Put all bellpeppers on the kitchencounter
+P01,9,main,T06,Turn off all lightswitches
+P01,10,main,T10,Put all plums in the fridge
+P01,11,main,T04,Turn on all lightswitches
+P01,12,main,T09,Put all peaches on the kitchentable
+P01,13,main,T05,Turn on all lightswitches
+P01,14,main,T12,Put all crackers in the fridge

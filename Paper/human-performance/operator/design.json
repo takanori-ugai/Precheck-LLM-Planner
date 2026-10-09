@@ -1,0 +1,14 @@
+{
+  "version": "human-performance-v1",
+  "status": "prepared_not_run",
+  "participants": 3,
+  "main_per_person": 12,
+  "practice_per_person": 2,
+  "protocol": "H0_no_precheck_stepwise",
+  "schedule": "alternating_types_rotated_by_four",
+  "primary_outcome": "protocol_success",
+  "target_population_inference": false,
+  "nouns_provenance": "published extract_nouns rule; spaCy en_core_web_sm 3.7.1; checked offline",
+  "position_tolerance": 0.001,
+  "quaternion_tolerance": 0.0001
+}

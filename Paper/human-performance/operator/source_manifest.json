@@ -1,0 +1,20 @@
+{
+  ".vh-deps/virtualhome/virtualhome/simulation/unity_simulator/__init__.py": "f42660772bdab07f6f19e16a59aebe83508a71b98ff4c736545cfcb54597b767",
+  ".vh-deps/virtualhome/virtualhome/simulation/unity_simulator/comm_unity.py": "df18e045f6c973925b6338389aed3580340866a862c789b9571c0bc90eb93a6a",
+  ".vh-deps/virtualhome/virtualhome/simulation/unity_simulator/communication.py": "e77bab89cad645106e6fe069135c54ba30f90a3cd2621875da4f5531975f1cd2",
+  ".vh-deps/virtualhome/virtualhome/simulation/unity_simulator/utils_viz.py": "1618ed02d61423ed7d1ad2c443b0ada14237bfe7606ace7eda26061d00192c31",
+  "Paper/analysis/results_per_task.csv": "4f104a5aaca41db6e47f6f56758ca4db5d9281e9fb57def34457f03dceab9f00",
+  "Paper/analysis/retrieval_by_instance.csv": "e61b5e0783908c39e30fc358222a16748c9cc924d0c0da508e4b1e3b684516b5",
+  "Paper/listings/knowledge_extraction.py": "c1343e8d010e68a65e4612cdfe1cb5839d45422b7e0f172aaf186b0100bfd273",
+  "Paper/listings/prompt_spec.py": "0bbe871ee8c6e339b07660caa94b517e04da95bf0392a00154eca803c356c57f",
+  "Paper/vh/fixed_initial/config.json": "f4e4064f8b2f1bd5fb49432dd5d27d482760a5d016cae6d27560cfecf3d91de9",
+  "dataset/placement_task/example.json": "5f22e51905f3f6a907b1ff92a5da2ca6a8bc94a78bcee814c5c1125318fac74e",
+  "dataset/placement_task/test.json": "7cd51148ec9133878247f1e105cf5737f6ac7bc1e01900afe94a9d385347a43b",
+  "dataset/state_change_task/example.json": "8a81f3f5db8ffce3651783418bb8ed518620341abf5405eba44c03ec7666be16",
+  "dataset/state_change_task/test.json": "9917b2db79d86dd16756fce3e4acaac2f5c1fc62107a4e82cd42186bd038e128",
+  "precondition.json": "427e1bec1a52df0f59f024335dc4bba8bd41dd8cab966694ba53fe606d19018d",
+  "scripts/nonvh_analysis.py": "4b91df7287d98c4eb8a24269e19d02b2416a8dcd424460c597e9cdc75dc61ee8",
+  "scripts/run_nonvh_api.py": "512d00f6c138245ad68fc549cdd1ddbb5573805fb7a8dbb8ca8e0b9ba6580d4c",
+  "scripts/vh_experiment.py": "a63166938ad1c0d6500e5d9ab766d566a88e144fe76d5b80e72d92d07f7e5f2f",
+  "scripts/vh_fixed_initial.py": "44f9ae0d1f63083a863c9f1c3cefbafb782a05ca338043b98b0c841e015eca55"
+}
