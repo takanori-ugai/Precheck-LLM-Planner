@@ -1,0 +1,56 @@
+{
+  "participant_id": "P01",
+  "task_code": "T09",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <peach> (51)",
+    "[GRAB] <peach> (51)",
+    "[WALK] <peach> (52)",
+    "[GRAB] <peach> (52)",
+    "[WALK] <kitchentable> (72)",
+    "[PUT] <peach> (51) <kitchentable> (72)",
+    "[PUT] <peach> (52) <kitchentable> (72)",
+    "End"
+  ],
+  "elapsed_seconds": 167.06785085699994,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-10-20T05:39:37.461951+00:00",
+  "edit_log": [
+    {
+      "seconds": 43.7971984830001,
+      "input": "[WALK] <peach> (51)"
+    },
+    {
+      "seconds": 49.092863066000064,
+      "input": "[GRAB] <peach> (51)"
+    },
+    {
+      "seconds": 53.462225518000196,
+      "input": "[WALK] <peach> (52)"
+    },
+    {
+      "seconds": 63.7672914069999,
+      "input": "[GRAB] <peach> (52)"
+    },
+    {
+      "seconds": 113.74318066400065,
+      "input": "[WALK] <kitchentable> (72)"
+    },
+    {
+      "seconds": 136.90332118300012,
+      "input": "[PUT] <peach> (51) <kitchentable> (72)"
+    },
+    {
+      "seconds": 148.80336237699976,
+      "input": "[PUT] <peach> (52) <kitchentable> (72)"
+    },
+    {
+      "seconds": 163.4745584299999,
+      "input": "End"
+    },
+    {
+      "seconds": 167.0678357730003,
+      "input": ":submit"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "participant_id": "P01",
+  "task_code": "T07",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <cupcake> (195)",
+    "[GRAB] <cupcake> (195)",
+    "[WALK] <cupcake> (196)",
+    "[GRAB] <cupcake> (196)",
+    "[WALK] <kitchencounter> (238)",
+    "[PUT] <cupcake> (195) <kitchencounter> (238)",
+    "[PUT] <cupcake> (196) <kitchencounter> (238)",
+    "End"
+  ],
+  "elapsed_seconds": 433.3472691040006,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-10-20T05:14:21.928319+00:00",
+  "edit_log": [
+    {
+      "seconds": 188.93547425900033,
+      "input": "[WALK] <cupcake> (195)"
+    },
+    {
+      "seconds": 200.31085667900015,
+      "input": "[GRAB] <cupcake> (195)"
+    },
+    {
+      "seconds": 260.3269332910004,
+      "input": "[WALK] <cupcake> (196)"
+    },
+    {
+      "seconds": 274.6907981940003,
+      "input": "[GRAB] <cupcake> (196)"
+    },
+    {
+      "seconds": 329.2284857579998,
+      "input": "[WALK] <kitchencounter> (238)"
+    },
+    {
+      "seconds": 396.82641133000016,
+      "input": "[PUT] <cupcake> (195) <kitchencounter> (238)"
+    },
+    {
+      "seconds": 418.7633292119999,
+      "input": "[PUT] <cupcake> (196) <kitchencounter> (238)"
+    },
+    {
+      "seconds": 427.4548338200002,
+      "input": "End"
+    },
+    {
+      "seconds": 433.3472578259998,
+      "input": ":submit"
+    }
+  ]
+}

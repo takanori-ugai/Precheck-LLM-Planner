@@ -1,0 +1,21 @@
+{
+  "participant_id": "P01",
+  "task_code": "T01",
+  "status": "submitted",
+  "raw_lines": [
+    "End"
+  ],
+  "elapsed_seconds": 164.13563933900014,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-10-20T05:07:07.226811+00:00",
+  "edit_log": [
+    {
+      "seconds": 152.17488664099983,
+      "input": "End"
+    },
+    {
+      "seconds": 164.1356235789999,
+      "input": ":submit"
+    }
+  ]
+}

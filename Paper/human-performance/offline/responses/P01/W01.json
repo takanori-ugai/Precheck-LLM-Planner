@@ -1,0 +1,31 @@
+{
+  "participant_id": "P01",
+  "task_code": "W01",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <faucet> (248)",
+    "[SWITCHON] <faucet> (248)",
+    "End"
+  ],
+  "elapsed_seconds": 341.5066389130002,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-10-20T04:52:32.920967+00:00",
+  "edit_log": [
+    {
+      "seconds": 146.8746408320003,
+      "input": "[WALK] <faucet> (248)"
+    },
+    {
+      "seconds": 225.59551712400025,
+      "input": "[SWITCHON] <faucet> (248)"
+    },
+    {
+      "seconds": 297.64740806300006,
+      "input": "End"
+    },
+    {
+      "seconds": 341.5066173760001,
+      "input": ":submit"
+    }
+  ]
+}
