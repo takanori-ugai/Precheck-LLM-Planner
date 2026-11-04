@@ -1,0 +1,69 @@
+{
+  "participant_id": "P02",
+  "task_code": "W02",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <apple> (437)",
+    "[GRAB] <apple> (437)",
+    "[WALK] <apple> (438)",
+    "[GRAB] <apple> (438)",
+    "[WALK] <fridge> (305)",
+    "[OPEN] <fridge> (305)",
+    "[PUTIN] <apple> (437) <fridge> (305)",
+    "[PUTIN] <apple> (438) <fridge> (305)",
+    "End"
+  ],
+  "elapsed_seconds": 446.260464402,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-11-04T06:27:38.100206+00:00",
+  "edit_log": [
+    {
+      "seconds": 182.77531439400013,
+      "input": "[WALK] <apple> (437)"
+    },
+    {
+      "seconds": 223.2269984930001,
+      "input": "[GRAB] <apple> (437)"
+    },
+    {
+      "seconds": 238.16464261600004,
+      "input": "[WALK] <apple> (438)"
+    },
+    {
+      "seconds": 253.63410411100017,
+      "input": "[GRAB] <apple> (438)"
+    },
+    {
+      "seconds": 289.90031115600004,
+      "input": "[WALK] <fridge> (305)"
+    },
+    {
+      "seconds": 295.6168165270001,
+      "input": "[P"
+    },
+    {
+      "seconds": 314.127676993,
+      "input": ":undo"
+    },
+    {
+      "seconds": 351.14874199400015,
+      "input": "[OPEN] <fridge> (305)"
+    },
+    {
+      "seconds": 378.81559481,
+      "input": "[PUTIN] <apple> (437) <fridge> (305)"
+    },
+    {
+      "seconds": 426.50513856199996,
+      "input": "[PUTIN] <apple> (438) <fridge> (305)"
+    },
+    {
+      "seconds": 430.17211135800017,
+      "input": "End"
+    },
+    {
+      "seconds": 446.2604555600001,
+      "input": ":submit"
+    }
+  ]
+}

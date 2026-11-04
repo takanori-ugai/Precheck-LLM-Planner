@@ -1,0 +1,61 @@
+{
+  "participant_id": "P02",
+  "task_code": "T12",
+  "status": "submitted",
+  "raw_lines": [
+    "[WLAK] <crackers> (63)",
+    "[GRAB] <crackers> (63)",
+    "[WALK] <crackers> (66)",
+    "[GRAB] <crackers> (66)",
+    "[WALK] <fridge> (103)",
+    "[OPEN] <fridge> (103)",
+    "[PUTIN] <crackers> (63) <fridge> (103)",
+    "[PUTIN] <crackers> (66) <fridge> (103)",
+    "End"
+  ],
+  "elapsed_seconds": 214.39380943300011,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-11-04T07:05:21.673254+00:00",
+  "edit_log": [
+    {
+      "seconds": 37.40510235900001,
+      "input": "[WLAK] <crackers> (63)"
+    },
+    {
+      "seconds": 52.088582853999924,
+      "input": "[GRAB] <crackers> (63)"
+    },
+    {
+      "seconds": 68.57715391700003,
+      "input": "[WALK] <crackers> (66)"
+    },
+    {
+      "seconds": 91.80617103900022,
+      "input": "[GRAB] <crackers> (66)"
+    },
+    {
+      "seconds": 106.05605034700011,
+      "input": "[WALK] <fridge> (103)"
+    },
+    {
+      "seconds": 128.54399831499995,
+      "input": "[OPEN] <fridge> (103)"
+    },
+    {
+      "seconds": 151.33899113300004,
+      "input": "[PUTIN] <crackers> (63) <fridge> (103)"
+    },
+    {
+      "seconds": 206.68709758800014,
+      "input": "[PUTIN] <crackers> (66) <fridge> (103)"
+    },
+    {
+      "seconds": 209.29350547000013,
+      "input": "End"
+    },
+    {
+      "seconds": 214.3938036300001,
+      "input": ":submit"
+    }
+  ]
+}

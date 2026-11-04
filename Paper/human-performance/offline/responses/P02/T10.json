@@ -1,0 +1,61 @@
+{
+  "participant_id": "P02",
+  "task_code": "T10",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <plum> (53)",
+    "[GRAB] <plum> (53)",
+    "[WALK] <plum> (54)",
+    "[GRAB] <plum> (54)",
+    "[WALK] <fridge> (103)",
+    "[OPEN] <fridge> (103)",
+    "[PUTIN] <plum> (53) <fridge> (103)",
+    "[PUTIN] <plum> (54) <fridge> (103)",
+    "End"
+  ],
+  "elapsed_seconds": 210.80305072099964,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-11-04T06:50:59.530787+00:00",
+  "edit_log": [
+    {
+      "seconds": 52.51691895199974,
+      "input": "[WALK] <plum> (53)"
+    },
+    {
+      "seconds": 69.21240387399985,
+      "input": "[GRAB] <plum> (53)"
+    },
+    {
+      "seconds": 83.1213178869998,
+      "input": "[WALK] <plum> (54)"
+    },
+    {
+      "seconds": 96.72772729799999,
+      "input": "[GRAB] <plum> (54)"
+    },
+    {
+      "seconds": 112.50338114199985,
+      "input": "[WALK] <fridge> (103)"
+    },
+    {
+      "seconds": 134.21382563499992,
+      "input": "[OPEN] <fridge> (103)"
+    },
+    {
+      "seconds": 160.99260198499996,
+      "input": "[PUTIN] <plum> (53) <fridge> (103)"
+    },
+    {
+      "seconds": 203.13944819699964,
+      "input": "[PUTIN] <plum> (54) <fridge> (103)"
+    },
+    {
+      "seconds": 205.61716530299964,
+      "input": "End"
+    },
+    {
+      "seconds": 210.80304465399968,
+      "input": ":submit"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "participant_id": "P02",
+  "task_code": "T08",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <bellpepper> (320)",
+    "[GRAB] <bellpepper> (320)",
+    "[WALK] <bellpepper> (321)",
+    "[GRAB] <bellpepper> (321)",
+    "[PUT] <bellpepper> (320) <kitchencounter> (238)",
+    "[PUT] <bellpepper> (321) <kitchencounter> (238)",
+    "[WALK] <bellpepper> (322)",
+    "[GRAB] <bellpepper> (322)",
+    "[WALK] <bellpepper> (323)",
+    "[GRAB] <bellpepper> (323)",
+    "[PUT] <bellpepper> (322) <kitchencounter> (238)",
+    "[PUT] <bellpepper> (323) <kitchencounter> (238)",
+    "[WALK] <bellpepper> (324)",
+    "[GRAB] <bellpepper> (324)",
+    "[WALK] <bellpepper> (325)",
+    "[GRAB] <bellpepper> (325)",
+    "[PUT] <bellpepper> (324) <kitchencounter> (238)",
+    "[PUT] <bellpepper> (325) <kitchencounter> (238)",
+    "End"
+  ],
+  "elapsed_seconds": 866.784089384,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-11-04T06:44:50.289278+00:00",
+  "edit_log": [
+    {
+      "seconds": 136.06872504900025,
+      "input": "[WALK] <kitchencounter> (238)"
+    },
+    {
+      "seconds": 166.74462214500022,
+      "input": "[OPEN] <kitchencounter> (238)"
+    },
+    {
+      "seconds": 208.32525061599995,
+      "input": ":clear"
+    },
+    {
+      "seconds": 259.34735123199994,
+      "input": "[WALK] <kitchencounterdrawer> (244)"
+    },
+    {
+      "seconds": 392.44037171700006,
+      "input": ":undo"
+    },
+    {
+      "seconds": 423.28024136199997,
+      "input": "[WALK] <bellpepper> (320)"
+    },
+    {
+      "seconds": 437.93562243300016,
+      "input": "[GRAB] <bellpepper> (320)"
+    },
+    {
+      "seconds": 456.13647080600026,
+      "input": "[WALK] <bellpepper> (321)"
+    },
+    {
+      "seconds": 469.21360863799987,
+      "input": "[GRAB] <bellpepper> (321)"
+    },
+    {
+      "seconds": 537.408215573,
+      "input": "[PUT] <bellpepper> (320) <kitchencounter> (238)"
+    },
+    {
+      "seconds": 560.3639008140001,
+      "input": "[PUT] <bellpepper> (321) <kitchencounter> (238)"
+    },
+    {
+      "seconds": 602.2077373079999,
+      "input": "[WALK] <bellpepper> (322)"
+    },
+    {
+      "seconds": 613.740737799,
+      "input": "[GRAB] <bellpepper> (322)"
+    },
+    {
+      "seconds": 664.788446456,
+      "input": "[WALK] <bellpepper> (323)"
+    },
+    {
+      "seconds": 679.8138368570001,
+      "input": "[GRAB] <bellpepper> (323)"
+    },
+    {
+      "seconds": 707.1106012160001,
+      "input": "[PUT] <bellpepper> (322) <kitchencounter> (238)"
+    },
+    {
+      "seconds": 726.2333764329999,
+      "input": "[PUT] <bellpepper> (323) <kitchencounter> (238)"
+    },
+    {
+      "seconds": 741.5748450829999,
+      "input": "[WALK] <bellpepper> (324)"
+    },
+    {
+      "seconds": 755.4561996589998,
+      "input": "[GRAB] <bellpepper> (324)"
+    },
+    {
+      "seconds": 765.480498485,
+      "input": "[WALK] <bellpepper> (325)"
+    },
+    {
+      "seconds": 777.770877141,
+      "input": "[GRAB] <bellpepper> (325)"
+    },
+    {
+      "seconds": 785.5722682759999,
+      "input": "[PUT] <bellpepper<"
+    },
+    {
+      "seconds": 791.0526026959999,
+      "input": ":undo"
+    },
+    {
+      "seconds": 812.5887659070002,
+      "input": "[PUT] <bellpepper> (324) <kitchencounter> (238)"
+    },
+    {
+      "seconds": 833.6386932940002,
+      "input": "[PUT] <bellpepper> (325) <kitchencounter> (238)"
+    },
+    {
+      "seconds": 839.7389574770002,
+      "input": "End"
+    },
+    {
+      "seconds": 866.7840836460002,
+      "input": ":submit"
+    }
+  ]
+}

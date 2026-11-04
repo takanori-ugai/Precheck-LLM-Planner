@@ -1,0 +1,41 @@
+{
+  "participant_id": "P02",
+  "task_code": "T03",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <lightswitch> (261)",
+    "[SWITCHON] <lightswitch> (261)",
+    "[WALK] <lightswitch> (427)",
+    "[SWITCHON] <lightswitch> (427)",
+    "End"
+  ],
+  "elapsed_seconds": 147.417750544,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-11-04T06:30:21.692295+00:00",
+  "edit_log": [
+    {
+      "seconds": 63.196904657999994,
+      "input": "[WALK] <lightswitch> (261)"
+    },
+    {
+      "seconds": 89.13499086899992,
+      "input": "[SWITCHON] <lightswitch> (261)"
+    },
+    {
+      "seconds": 107.78287414700003,
+      "input": "[WALK] <lightswitch> (427)"
+    },
+    {
+      "seconds": 140.314113272,
+      "input": "[SWITCHON] <lightswitch> (427)"
+    },
+    {
+      "seconds": 142.93513616099995,
+      "input": "End"
+    },
+    {
+      "seconds": 147.41774498899986,
+      "input": ":submit"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "participant_id": "P02",
+  "task_code": "T07",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <desk> (108)",
+    "[GRAB] <cupcake> (195)",
+    "[GRAB] <cupcake> (196)",
+    "[PUT] <cupcake> (195) <kitchencounter> (238)",
+    "[PUT] <cupcake> (196) <kitchencounter> (238)",
+    "End"
+  ],
+  "elapsed_seconds": 440.7438267540001,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-11-04T07:13:50.419543+00:00",
+  "edit_log": [
+    {
+      "seconds": 40.61441685999944,
+      "input": "[WALK] <cupcake> (195)"
+    },
+    {
+      "seconds": 51.38949344299999,
+      "input": "[GRAB] <cupcake> (195)"
+    },
+    {
+      "seconds": 148.7725788359994,
+      "input": "[WALK] <cupcake> (196)"
+    },
+    {
+      "seconds": 170.320565901,
+      "input": ":clear"
+    },
+    {
+      "seconds": 190.4958133149994,
+      "input": "[WALK] desk (108)"
+    },
+    {
+      "seconds": 205.77741570099988,
+      "input": "[GRAB] cupcake (195)"
+    },
+    {
+      "seconds": 215.8319386989997,
+      "input": ":clear"
+    },
+    {
+      "seconds": 228.81239155999992,
+      "input": "[WALK] <desk> (108)"
+    },
+    {
+      "seconds": 240.57015882199994,
+      "input": "[GRAB] <cupcake> (195)"
+    },
+    {
+      "seconds": 254.50961628099958,
+      "input": "[GRAB] <cupcake> (196)"
+    },
+    {
+      "seconds": 275.818322354,
+      "input": "[PUT] <cupcake> (195)"
+    },
+    {
+      "seconds": 288.6951028459998,
+      "input": "[PUT] <cupcake> (196)"
+    },
+    {
+      "seconds": 299.2985620749996,
+      "input": "::undo"
+    },
+    {
+      "seconds": 302.46043728399945,
+      "input": ":undo"
+    },
+    {
+      "seconds": 314.6285611809999,
+      "input": ":undo"
+    },
+    {
+      "seconds": 324.55900361800013,
+      "input": ":undo"
+    },
+    {
+      "seconds": 330.1142430959999,
+      "input": ":undo"
+    },
+    {
+      "seconds": 351.1759671769996,
+      "input": "[GRAB] <cupcake> (196)"
+    },
+    {
+      "seconds": 389.0106379079998,
+      "input": "[PUT] <cupcake> (195) <kitchencounter> (238)"
+    },
+    {
+      "seconds": 412.36755419200017,
+      "input": "[PUT] <cupcake> (196) <kitchencounter> (238)"
+    },
+    {
+      "seconds": 414.6914748979998,
+      "input": "End"
+    },
+    {
+      "seconds": 440.7438195469995,
+      "input": ":submit"
+    }
+  ]
+}
