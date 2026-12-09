@@ -1,0 +1,87 @@
+{
+  "participant_id": "P03",
+  "task_code": "T09",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <peach> (51)",
+    "[GRAB] <peach> (51)",
+    "[GRAB] <peach> (52)",
+    "[WALK] <kitchentable> (72)",
+    "[PUT] <peach> (51) <kitchentable> (72)",
+    "[PUT] <peach> (52) <kitchentable> (72)",
+    "End"
+  ],
+  "elapsed_seconds": 453.4525241000001,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-12-09T05:16:46.915343+00:00",
+  "edit_log": [
+    {
+      "seconds": 54.76948048000031,
+      "input": "[WALK] <peach> (51)"
+    },
+    {
+      "seconds": 92.5785963530002,
+      "input": ":undo"
+    },
+    {
+      "seconds": 112.82056360200022,
+      "input": "[WALK] <kitchencounter> (92)"
+    },
+    {
+      "seconds": 127.46858798500034,
+      "input": "[OPEN] <kitchencounter> (92)"
+    },
+    {
+      "seconds": 162.35509860599996,
+      "input": "[WALK] <peach> (51)"
+    },
+    {
+      "seconds": 180.90857561200028,
+      "input": "[GRAB] <peach> (51)"
+    },
+    {
+      "seconds": 294.8371206080001,
+      "input": ":clear"
+    },
+    {
+      "seconds": 307.5750387349999,
+      "input": "[WALK] <peach> (51)"
+    },
+    {
+      "seconds": 319.2860110950005,
+      "input": "[GRAB] <peach> (51)"
+    },
+    {
+      "seconds": 337.1554381900005,
+      "input": "[GRAB] <peach> (52)"
+    },
+    {
+      "seconds": 352.5349863270003,
+      "input": "[WALK] <kitchentable> (72)"
+    },
+    {
+      "seconds": 363.2133516390004,
+      "input": "[PUT] <peach> (51)"
+    },
+    {
+      "seconds": 370.5430683149998,
+      "input": ":undo"
+    },
+    {
+      "seconds": 391.79893601599997,
+      "input": "[PUT] <peach> (51) <kitchentable> (72)"
+    },
+    {
+      "seconds": 422.4021972190003,
+      "input": "[PUT] <peach> (52) <kitchentable> (72)"
+    },
+    {
+      "seconds": 448.5526576560005,
+      "input": "End"
+    },
+    {
+      "seconds": 453.4525178240001,
+      "input": ":submit"
+    }
+  ]
+}

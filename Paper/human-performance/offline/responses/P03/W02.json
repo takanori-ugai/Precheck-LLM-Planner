@@ -1,0 +1,185 @@
+{
+  "participant_id": "P03",
+  "task_code": "W02",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <apple> (437)",
+    "[GRAB] <apple> (437)",
+    "[WALK] <fridge> (305)",
+    "[OPEN] <fridge> (305)",
+    "[PUT] <apple> (437) <fridge> (305)",
+    "[CLOSE] <fridge> (305)",
+    "[WALK] <apple> (438)",
+    "[GRAB] <apple> (438)",
+    "[WALK] <fridge> (305)",
+    "[OPEN] <fridge> (305)",
+    "[PUT] <apple> (438) <fridge> (305)",
+    "[CLOSE] <fridge> (305)",
+    "END"
+  ],
+  "elapsed_seconds": 934.4896661829998,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-12-09T05:04:44.550800+00:00",
+  "edit_log": [
+    {
+      "seconds": 146.40308726600006,
+      "input": "[WALK] apple (437)"
+    },
+    {
+      "seconds": 180.79587917299978,
+      "input": "[GRAB] apple (437)"
+    },
+    {
+      "seconds": 197.4907443510001,
+      "input": "[GRAB] apple (438)"
+    },
+    {
+      "seconds": 213.31948153799976,
+      "input": "[WALK] fridge (305)"
+    },
+    {
+      "seconds": 288.36230745600005,
+      "input": ":undo"
+    },
+    {
+      "seconds": 289.924849428,
+      "input": ":undo"
+    },
+    {
+      "seconds": 305.58462100199995,
+      "input": "[WALK] fridge (305"
+    },
+    {
+      "seconds": 308.24553682199985,
+      "input": ":undo"
+    },
+    {
+      "seconds": 315.68216126900006,
+      "input": "[WALK] fridge (305)"
+    },
+    {
+      "seconds": 336.3372403369999,
+      "input": "[PUTIN] <apple> (437) <fridge> (305)"
+    },
+    {
+      "seconds": 344.64062383500004,
+      "input": ":undo"
+    },
+    {
+      "seconds": 371.194992234,
+      "input": "[OPEN] fridge (305)"
+    },
+    {
+      "seconds": 385.486346101,
+      "input": "[PUTIN] <apple> (437) <fridge> (305)"
+    },
+    {
+      "seconds": 417.10985399799983,
+      "input": ":clear"
+    },
+    {
+      "seconds": 429.9558804829999,
+      "input": "[WALK] <apple> (437)"
+    },
+    {
+      "seconds": 439.9217821540001,
+      "input": "[GRAB] <apple> (437)"
+    },
+    {
+      "seconds": 449.880060597,
+      "input": "[WALK] <fridge> (305)"
+    },
+    {
+      "seconds": 459.97650821399975,
+      "input": "[OPEN] <fridge> (305)"
+    },
+    {
+      "seconds": 478.59700054899986,
+      "input": "[PUTIN] <apple> (437) <fridge> (305)"
+    },
+    {
+      "seconds": 488.5557941809998,
+      "input": "[CLOSE] <fridge> (305)"
+    },
+    {
+      "seconds": 503.31828210699996,
+      "input": "[WALK] <apple> (438)"
+    },
+    {
+      "seconds": 514.4554925960001,
+      "input": "[GRAB] <apple> (438)"
+    },
+    {
+      "seconds": 528.4229419180001,
+      "input": "[WALK] <fridge> (305)"
+    },
+    {
+      "seconds": 539.6041345799999,
+      "input": "[OPEN] <fridge> (305)"
+    },
+    {
+      "seconds": 796.8266629219997,
+      "input": ":undo"
+    },
+    {
+      "seconds": 802.3934416950001,
+      "input": ":undo"
+    },
+    {
+      "seconds": 804.59564318,
+      "input": ":undo"
+    },
+    {
+      "seconds": 808.718315825,
+      "input": ":undo"
+    },
+    {
+      "seconds": 815.6892233959998,
+      "input": ":undo"
+    },
+    {
+      "seconds": 823.052034365,
+      "input": ":undo"
+    },
+    {
+      "seconds": 837.391377123,
+      "input": "[PUT] <apple> (437) <fridge> (305)"
+    },
+    {
+      "seconds": 847.8413683829999,
+      "input": "[CLOSE] <fridge> (305)"
+    },
+    {
+      "seconds": 858.3437994599999,
+      "input": "[WALK] <apple> (438)"
+    },
+    {
+      "seconds": 870.5305084440001,
+      "input": "[GRAB] <apple> (438)"
+    },
+    {
+      "seconds": 882.670438011,
+      "input": "[WALK] <fridge> (305)"
+    },
+    {
+      "seconds": 893.9887912999998,
+      "input": "[OPEN] <fridge> (305)"
+    },
+    {
+      "seconds": 911.399481165,
+      "input": "[PUT] <apple> (438) <fridge> (305)"
+    },
+    {
+      "seconds": 924.0843788719999,
+      "input": "[CLOSE] <fridge> (305)"
+    },
+    {
+      "seconds": 926.2962493959999,
+      "input": "END"
+    },
+    {
+      "seconds": 934.4896572469997,
+      "input": ":submit"
+    }
+  ]
+}

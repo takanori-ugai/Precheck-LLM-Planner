@@ -1,0 +1,105 @@
+{
+  "participant_id": "P03",
+  "task_code": "T10",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <plum> (53)",
+    "[GRAB] <plum> (53)",
+    "[WALK] <fridge> (103)",
+    "[OPEN] <fridge> (103)",
+    "[PUTIN] <plum> (53) <fridge> (103)",
+    "[CLOSE] <fridge> (103)",
+    "[WALK] <plum> (54)",
+    "[GRAB] <plum> (54)",
+    "[WALK] <fridge> (103)",
+    "[OPEN] <fridge> (103)",
+    "[PUTIN] <plum> (54) <fridge> (103)",
+    "[CLOSE] <fridge> (103)",
+    "End"
+  ],
+  "elapsed_seconds": 269.3999782130004,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-12-09T05:58:10.408248+00:00",
+  "edit_log": [
+    {
+      "seconds": 34.40292510500058,
+      "input": "[WALK] <plum> (53)"
+    },
+    {
+      "seconds": 50.37400960500054,
+      "input": "[GRAB] <plum> (53)"
+    },
+    {
+      "seconds": 69.85999620100029,
+      "input": "[WALK] <fridge> (103)"
+    },
+    {
+      "seconds": 80.4083027100005,
+      "input": "[OPEN] <fridge> (103)"
+    },
+    {
+      "seconds": 105.4812411820003,
+      "input": "[PUTIN] <plum> (53) <fridge> (103)"
+    },
+    {
+      "seconds": 118.34898990700003,
+      "input": "[WALK] <plum> (54)"
+    },
+    {
+      "seconds": 126.68617913600065,
+      "input": "[GRAB] <plum> (54)"
+    },
+    {
+      "seconds": 140.20410343799995,
+      "input": ":undo"
+    },
+    {
+      "seconds": 141.68548693000048,
+      "input": ":undo"
+    },
+    {
+      "seconds": 154.585291847,
+      "input": "[CLOSE] <fridge> (103)"
+    },
+    {
+      "seconds": 164.316840984,
+      "input": "[WALK] <plum> (54)"
+    },
+    {
+      "seconds": 174.69782594200024,
+      "input": "[GRAB] <plum> (54)"
+    },
+    {
+      "seconds": 186.37436885500028,
+      "input": "[WALK] <fridge> (103)"
+    },
+    {
+      "seconds": 198.11460855800033,
+      "input": "[OPEN] <fridge> (103)"
+    },
+    {
+      "seconds": 218.00165322200064,
+      "input": "[PUTIN] <plum> (54) <fridge> (103)"
+    },
+    {
+      "seconds": 229.88134100800016,
+      "input": "[CLOSE] <fridge> (103)"
+    },
+    {
+      "seconds": 233.43098892000035,
+      "input": ":End"
+    },
+    {
+      "seconds": 265.61774012500064,
+      "input": ":undo"
+    },
+    {
+      "seconds": 267.60118630299985,
+      "input": "End"
+    },
+    {
+      "seconds": 269.39996488999986,
+      "input": ":submit"
+    }
+  ]
+}

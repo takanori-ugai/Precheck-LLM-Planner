@@ -1,0 +1,73 @@
+{
+  "participant_id": "P03",
+  "task_code": "T06",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <lightswitch> (71)",
+    "[SWITCHOFF] <lightswitch> (71)",
+    "[WALK] <lightswitch> (173)",
+    "[SWITCHOFF] <lightswitch> (173)",
+    "End"
+  ],
+  "elapsed_seconds": 154.84404955099944,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-12-09T05:53:37.327922+00:00",
+  "edit_log": [
+    {
+      "seconds": 25.37313760500001,
+      "input": "[WALK] <lightswitch> (427)"
+    },
+    {
+      "seconds": 43.51136313899951,
+      "input": ":clear"
+    },
+    {
+      "seconds": 55.306488358000024,
+      "input": "[WALK] <lightswitch> (71)"
+    },
+    {
+      "seconds": 66.15953616299976,
+      "input": "[SWITCHOFF] <lightswitch> (71)"
+    },
+    {
+      "seconds": 80.8740680259998,
+      "input": "[WALK] <lightswitch) (173)"
+    },
+    {
+      "seconds": 92.58870853899953,
+      "input": "[SWITCHOFF] <lightswitch> (173)"
+    },
+    {
+      "seconds": 94.94171606199961,
+      "input": "End"
+    },
+    {
+      "seconds": 112.45215761300005,
+      "input": ":undo"
+    },
+    {
+      "seconds": 114.96506781799962,
+      "input": ":undo"
+    },
+    {
+      "seconds": 123.12027137899986,
+      "input": ":undo"
+    },
+    {
+      "seconds": 135.16376380400015,
+      "input": "[WALK] <lightswitch> (173)"
+    },
+    {
+      "seconds": 151.3841441529994,
+      "input": "[SWITCHOFF] <lightswitch> (173)"
+    },
+    {
+      "seconds": 152.89191129099981,
+      "input": "End"
+    },
+    {
+      "seconds": 154.8440445189999,
+      "input": ":submit"
+    }
+  ]
+}

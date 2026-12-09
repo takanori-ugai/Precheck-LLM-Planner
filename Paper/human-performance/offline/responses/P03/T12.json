@@ -1,0 +1,101 @@
+{
+  "participant_id": "P03",
+  "task_code": "T12",
+  "status": "submitted",
+  "raw_lines": [
+    "[WALK] <crackers> (63)",
+    "[GRAB] <crackers> (63)",
+    "[WALK] <fridge> (103)",
+    "[OPEN] <fridge> (103)",
+    "[PUTIN] <crackers> (63) <fridge> (103)",
+    "[CLOSE] <fridge> (103)",
+    "[WALK] <crackers> (66)",
+    "[GRAB] <crackers> (66)",
+    "[WALK] <fridge> (103)",
+    "[OPEN] <fridge> (103)",
+    "[PUTIN] <crackers> (66) <fridge> (103)",
+    "[CLOSE] <fridge> (103)",
+    "End"
+  ],
+  "elapsed_seconds": 467.11493479399996,
+  "packet_sha256": "b667d406fc5508659435e44a9496704f6e826d3e2bc8a5dc94429d676dad6ff0",
+  "recorded_utc": "2026-12-09T05:29:03.581290+00:00",
+  "edit_log": [
+    {
+      "seconds": 182.7062137490002,
+      "input": "[WALK] <dishwasher> (104)"
+    },
+    {
+      "seconds": 256.7211544319998,
+      "input": "[OPEN] <dishwasher> (104)"
+    },
+    {
+      "seconds": 259.85551484700045,
+      "input": ":clear"
+    },
+    {
+      "seconds": 284.96307469400017,
+      "input": "[WALK] <crackers> (63)"
+    },
+    {
+      "seconds": 294.7655808420004,
+      "input": "[GRAB] <crackers> (63)"
+    },
+    {
+      "seconds": 313.5167237750002,
+      "input": "[WALK] <fridge> (103)"
+    },
+    {
+      "seconds": 336.31014363600025,
+      "input": "[OPEN] <fridge> (103)"
+    },
+    {
+      "seconds": 360.7369473910003,
+      "input": "[PUTIN] <crackers> (63) <fridge> (103)"
+    },
+    {
+      "seconds": 378.83626195600027,
+      "input": "[CLOSE] <fridge> (103)"
+    },
+    {
+      "seconds": 392.6625567459996,
+      "input": "[WALK] <crackers> (66)"
+    },
+    {
+      "seconds": 401.15486862800026,
+      "input": "[GRAB] <crackers> (66)"
+    },
+    {
+      "seconds": 409.68365379700026,
+      "input": "[WALK] <fridge> (103)"
+    },
+    {
+      "seconds": 418.02273161300036,
+      "input": "[OPEN] <fridge> (103"
+    },
+    {
+      "seconds": 422.07749077300014,
+      "input": ":undo"
+    },
+    {
+      "seconds": 431.5716116220001,
+      "input": "[OPEN] <fridge> (103)"
+    },
+    {
+      "seconds": 454.1514396149996,
+      "input": "[PUTIN] <crackers> (66) <fridge> (103)"
+    },
+    {
+      "seconds": 462.6004810530003,
+      "input": "[CLOSE] <fridge> (103)"
+    },
+    {
+      "seconds": 464.7345788929997,
+      "input": "End"
+    },
+    {
+      "seconds": 467.11492917099986,
+      "input": ":submit"
+    }
+  ]
+}
