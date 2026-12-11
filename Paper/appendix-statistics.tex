@@ -1,5 +1,5 @@
 \onecolumn
-\section{分布・対応比較と公開データ}\label{app:statistics}
+\section{行動列長・成功率・検索類似度の分析}\label{app:statistics}
 本付録の数値は基本性能評価の同じ結果ラベルと記録列から求めた．M1--M18は表\ref{tab:method_dictionary}の条件，S/Fは成功／失敗，E/R/TはExecution Failure／Reaching Maximum Attempts／Erroneous Terminateを表す．SDは標本標準偏差，IQRは第3四分位点と第1四分位点の差で，四分位点はソート後の位置$(n-1)p$を線形補間した．空集合の統計と1件以下のSDは未定義として「--」で示す．
 
 {\scriptsize\setlength{\tabcolsep}{3pt}
@@ -477,10 +477,3 @@ M18 & 38 & 79.612 & 64.803 & 69.663 & 87.736 \\
 \end{tikzpicture}
 \caption{検索類似度帯（$s$）および検索事例との一致別の成績．列は表\ref{tab:method_dictionary}の実験条件，括弧内は各条件の試行数．左は濃いほど成功率が高い．右は成功した試行の記録列長から参照列長を引いた差の平均で，青は短縮，橙は延長を示す．}\label{fig:retrieval-strata}
 \end{figure}
-
-\subsection{公開データの分割と初期状態}\label{app:coverage_joint}
-状態変化464件（テスト312件・事例用152件）と配置154件（同103件・51件）は，指示名を単位として分割されている．両集合の指示名は状態変化で6種類ずつ，配置で38種類と19種類である．両集合には共通の家屋が含まれる．シーン別・初期部屋別の件数を表\ref{tab:coverage_internal}に示す．
-
-シーン1の点灯指示には，4個のスイッチのON／OFFの全16通りがある．開始位置がともに台所の\texttt{test\_task4}と\texttt{test\_task6}では，操作すべきIDはそれぞれ261・427と173・427である．点灯する個数が同じでも，初期状態に応じて対象の組が変わる．
-
-全618件は公開リポジトリの\path{dataset/state_change_task/}と\path{dataset/placement_task/}に収録した．各ディレクトリの\path{test.json}と\path{example.json}でタスクIDを引くと，指示，シーン，初期部屋，初期状態，ゴール，参照行動列を確認できる．
