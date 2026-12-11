@@ -39,33 +39,35 @@ Listing~\ref{lst:prompt_spec}に，終了判定，行動生成，前提条件判
 
 \lstinputlisting[basicstyle=\ttfamily\scriptsize,columns=fullflexible,caption={プロンプトを構成する関数},label=lst:prompt_spec]{listings/prompt_spec.py}
 
-\subsection{前提条件辞書と代入規則}\label{app:conditions}
-Listing~\ref{lst:conditions}は公開JSONそのものである．操作文字列を空白で分割し，先頭の角括弧を除いた操作名で辞書を参照する．トークン数が5ならObject1とObject2へ対象名・IDの組を代入し，それ以外ではObjectへ最初の対象名・IDを代入する．形式不正として再生成する分岐は未登録の操作名に対応する．必要なトークンの欠落など，引数解析の例外はこの分岐の対象外である．
+\subsection{候補行動に応じた前提条件の組み立て方}\label{app:conditions}
+前提条件辞書には，8種類の操作について，実行前に確認する条件を英文で記述している（Listing~\ref{lst:conditions}）．候補行動を空白で区切り，先頭の操作名から角括弧を外して，その操作の条件文を辞書から取り出す．例えば格納操作\texttt{[PUTIN] <plum> (53) <fridge> (103)}では，条件文の\texttt{<Object1>}を\texttt{<plum> (53)}に，\texttt{<Object2>}を\texttt{<fridge> (103)}に置き換える．この条件文を用いて，plum 53を保持していること，fridge 103に近接していること，その扉が閉じた状態ではないことをLLMに確認させる．
 
-この辞書の条件は固定した自然言語表現である．照合の範囲は，公開資料で確認できる条件と現在の辞書の対応に限る．辞書の作成手順とシミュレータの制約全体との対応は未確認である．
+実装では，この例のように空白で区切った要素が5個の場合に，二つの物体名とIDを用いる．それ以外の場合は，最初の物体名とIDで\texttt{<Object>}を置き換える．辞書にない操作名を受け取った場合は，形式エラーとして行動を再生成する．登録済みの操作で必要な引数が欠けている場合は，引数の読み取り時に例外が生じることがある．
 
-\lstinputlisting[basicstyle=\ttfamily\scriptsize,columns=fullflexible,caption={公開されている8操作の前提条件辞書},label=lst:conditions]{../precondition.json}
+\lstinputlisting[basicstyle=\ttfamily\scriptsize,columns=fullflexible,caption={操作ごとの前提条件を記述した公開辞書},label=lst:conditions]{../precondition.json}
 
-\subsubsection{参照可能なVHコードとの条件の照合}
-作成時の転記記録とは別に，VHの公開Pythonグラフ実行器\footnote{公式Actions文書（\url{http://virtual-home.org/documentation/master/kb/actions.html}）および公開実行器（\href{https://github.com/xavierpuigf/virtualhome/blob/58970fd80951c2eaa1af713e0917d1a105353ad8/virtualhome/simulation/evolving_graph/execution.py}{execution.py，コミット58970fd}）を参照した．}の条件検査を現在の辞書と照合した．表\ref{tab:condition_source_scope}は当該コードで確認できる差であり，辞書をその版から作成した証拠でも，接続先Unityバイナリの内部実装との一致を示すものでもない．作業者・作成日・転記手順は依然として記録未回収である．
+\subsubsection{前提条件辞書とVirtualHomeの公開実装の比較}
+表\ref{tab:condition_source_scope}に，本研究の前提条件辞書とVirtualHome（VH）の公開Pythonグラフ実行器が各操作で確認する条件の違いを示す．たとえば，スイッチを入れるとき，辞書では対象への近接とOFF状態を確認する．公開実行器では，対象がスイッチ操作に対応する属性を持つことも確認する\footnote{公式Actions文書（\url{http://virtual-home.org/documentation/master/kb/actions.html}）および公開実行器（\href{https://github.com/xavierpuigf/virtualhome/blob/58970fd80951c2eaa1af713e0917d1a105353ad8/virtualhome/simulation/evolving_graph/execution.py}{execution.py，コミット58970fd}）を参照した．}．
+
+辞書の作成者，作成日，転記手順の記録はなく，作成時に参照した版は特定できていない．
 \begin{table*}[tb]
-\caption{自然言語条件辞書と公開Pythonグラフ実行器の照合範囲}\label{tab:condition_source_scope}
+\caption{操作ごとに見た前提条件辞書とVHの公開実行器の違い}\label{tab:condition_source_scope}
 \centering\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{p{.14\textwidth}p{.27\textwidth}p{.49\textwidth}}
 \hline
-辞書の操作 & 該当する検査 & 照合で確認できる追加条件・差 \\
+辞書の操作 & 公開実行器の検査処理 & 辞書との主な違い \\
 \hline
 WALK & WalkExecutor.check\_walk & 辞書は非保持のみ．実行器は人物の座位・臥位や部屋情報も検査する． \\
 GRAB & GrabExecutor & 近接に加え，GRABBABLE属性等，閉じた容器内か，空いた手の有無などを検査する． \\
 SWITCHON／SWITCHOFF & SwitchExecutor.check\_switchable & 近接とOFF／ONに加え，HAS\_SWITCH属性を要求する． \\
 OPEN／CLOSE & OpenExecutor.check\_openable & 近接とCLOSED／OPENに加え，開閉可能性（desk・windowの例外あり）を検査．OPENでは空いた手とON状態でないことも検査する． \\
-PUT & \_check\_puttable（ON） & 保持と配置先への近接を検査．この実行器の対応操作名はPUTBACKであり，本データのPUTとの別名同一性をUnityの実行仕様として仮定しない． \\
-PUTIN & \_check\_puttable（INSIDE） & 保持・近接に加え，CAN\_OPENを持つ配置先にはOPENを要求する．辞書の単なる「not CLOSED」と同値とは限らない． \\
+PUT & \_check\_puttable（ON） & 保持と配置先への近接を検査．公開実行器ではPUTBACKがこの処理に対応する．Unity上で本データのPUTと同じ操作を指すかは未確認である． \\
+PUTIN & \_check\_puttable（INSIDE） & 保持・近接に加え，CAN\_OPENを持つ配置先にはOPENを要求する．辞書では配置先がCLOSED状態かどうかを確認する． \\
 \hline
 \end{tabular}
 \end{table*}
 
-条件辞書の充足は登録された前提条件の判定結果を表す．Unity上の実行成否には，実際のVH応答を用いる．
+表の比較対象は公開Python実行器である．実験に用いたUnity版の内部処理との一致は未確認のため，行動の実行成否は実行時にVHが返した応答に基づいて判定した．
 
 \subsection{知識抽出と自然言語化}\label{app:knowledge}
 抽出の処理順はAlgorithm~\ref{alg:extract}に示す．物体記録は状態配列，単一の支持物・容器・所属部屋，保持対象のリストを持つ．グラフのnodes・edgesの順序で走査し，単一値の欄は後から見つかった辺で上書きする．追加ノードが元の抽出集合にある場合にも，その記録を初期化して再走査する．エージェントの保持物は名前・IDの取得対象となるが，保持物を新たな抽出の起点として再帰展開するわけではない．
