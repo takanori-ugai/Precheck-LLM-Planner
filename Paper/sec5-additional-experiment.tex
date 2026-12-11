@@ -9,60 +9,17 @@ C1-budgetとC4-budgetは，毎回の行動決定で生成・レビュー・説�
 
 \subsubsection{実行設定と比較条件の詳細}\label{sec5.control_settings}
 実行制御側はPython 3.12.3，spaCy 3.7.5，\texttt{en\_core\_web\_sm} 3.7.1，inflection 0.5.1を用い，Windows上のVHへ接続した．
-シーン番号から1を引いて初期化し，状態配列を上書きした後，\ref{tab:fixed_positions_internal}の位置へ人物を配置した．接続先バイナリの固定版は未確認であり，シーン・IDの互換性と状態照合を確認した．実行要求は\texttt{find\_solution=False}，録画あり，カメラ\texttt{PERSON\_FROM\_BACK}とし，API・VH要求の自動再試行は行わない．表中のS1・S6は状態変化の\texttt{test\_task1}・\texttt{test\_task6}，P1・P65は配置の\texttt{test\_task1}・\texttt{test\_task65}を表す．
-
-\begin{table}[tb]
-\caption{固定した人物位置（VH座標）}\label{tab:fixed_positions_internal}
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrr}
-\hline
-タスク & x & y & z \\
-\hline
-S1 & 2.90539312 & 1.25 & -5.62809753 \\
-S6 & -2.41545 & 1.25 & -7.44353151 \\
-P1 & -6.287474 & 1.247 & 0.1396097 \\
-P65 & 9.582918 & 1.25 & -4.21981239 \\
-\hline
-\end{tabular}
-\end{table}
+シーン番号から1を引いて初期化し，状態配列を上書きした後，課題ごとの固定位置へ人物を配置した．座標は付録B「構成要素比較の実行設定」に示す．接続先バイナリの固定版は未確認であり，シーン・IDの互換性と状態照合を確認した．実行要求は\texttt{find\_solution=False}，録画あり，カメラ\texttt{PERSON\_FROM\_BACK}とし，API・VH要求の自動再試行は行わない．表中のS1・S6は状態変化の\texttt{test\_task1}・\texttt{test\_task6}，P1・P65は配置の\texttt{test\_task1}・\texttt{test\_task65}を表す．
 
 状態照合では，同じID集合のクラス・状態・属性・関係辺を順序に依存せず比較する．位置差は全ノードのユークリッド距離の最大，姿勢差は四元数の符号同値を考慮した$\min(\|q_1-q_2\|,\|q_1+q_2\|)$の全ノード最大とする．全ノードで位置・姿勢が得られ，記号一致と位置差0.001以下・姿勢差0.0001以下を満たすことを条件とした．以下の再実行でも同じ照合を用いる．
 
 条件順の乱数生成器はseed 20260907で初期化し，3反復で共用した．並べ替え前はタスクS1・S6・P1・P65，モデルmini・4o，条件C0・C1・C2・C3・C1-budget・C4-budget・C5・R-random・R-fixed・R-noneの順とし，タスク・モデルのブロックとブロック内の条件順を並べ替えた．
 
-検索条件では，選択した名前に属する最長の事例列を用い，長さ同点はデータの格納順で選ぶ．C1の選択事例は\ref{tab:semantic_internal}に示す．R-fixedは候補名を辞書順に並べた最初の名前を用い，状態変化は``Turn off all candles''，配置は``Put all apples in the fridge''となる．R-randomは辞書順の異なる候補名から一様に選択する．文字列\texttt{20260906/種別/タスクID/反復}のUTF-8バイト列のSHA-256先頭16桁を整数seedとして，Pythonの\texttt{random.Random(seed).choice}を適用した．種別は\texttt{state\_change\_task}または\texttt{placement\_task}，反復は0・1・2とし，両モデルで同じ選択を共有する．
-
-\begin{table*}[tb]
-\caption{意味類似検索で選択した事例}\label{tab:semantic_internal}
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lp{.46\textwidth}rrr}
-\hline
-タスク & 選択した指示 & 類似度 & 上位差 & 列長 \\
-\hline
-S1 & Turn on all tablelamps & 0.611 & 0.066 & 6 \\
-S6 & Turn on all tablelamps & 0.611 & 0.066 & 6 \\
-P1 & Put all cupcakes on the kitchentable & 0.854 & 0.049 & 8 \\
-P65 & Put all plums on the kitchentable & 0.761 & 0.098 & 8 \\
-\hline
-\end{tabular}
-\end{table*}
+検索条件では，選択した指示名に属する最長の事例列を使い，同長ならデータの格納順で選ぶ．C1は意味類似度が最大の指示名，R-fixedは候補名の辞書順で先頭の指示名，R-randomは候補名から一様に選んだ指示名を用いる．R-randomの反復ごとの選択は両モデルで共通とした．採択事例・類似度・乱数seedの生成規則は付録B「検索条件と選択事例」に示す．
 
 記号判定では\ref{tab:condition_source_scope}の条件を原子に分け，いずれかがfalseならfalse，falseがなくunknownがあればunknown，全原子がtrueならtrueとする．C2では，近接の対象IDが抽出辞書にない場合と対象状態が欠落・空配列の場合をunknownとし，保持は左右の手のIDと照合する．C5は完全グラフのCLOSE・HOLDS\_RH・HOLDS\_LH辺を参照し，空の状態集合も既知として扱う．このためCLOSEDが存在しない場合の否定条件の扱いがC2と異なる．両条件ともtrueだけを受理し，それ以外は1回再生成する．C2はfalse条件に続けてunknown条件を\texttt{Cannot determine from the available knowledge: }付きで列挙し，C5はfalse・unknownの条件文をそのまま列挙して，再生成の理由へ渡す．
 
-C3ではVH失敗後の知識へ更新し，VHの失敗応答JSONを理由に添えて修復する．C1-budgetはListing~\ref{prompt3}で条件をレビューし，充足・違反・情報不足の説明を求める．条件辞書にない操作では形式判定を行う．C4-budgetは環境・タスク・候補を提示し，タスクの次行動として妥当かをレビューさせ，保持または修正の理由を求める．両budget条件ともレビューがYesでも再生成し，説明応答をそのまま理由として渡す．生成・レビュー・説明・再生成を各256トークン上限とし，終了判定は別要求とする．両条件のレビュー・説明文をListing~\ref{lst:control_reviews}に示す．
-\begingroup
-\capwidth=\linewidth
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,columns=fullflexible,caption={budget条件のレビュー・説明指示},label=lst:control_reviews]
-C1-budget explanation:
-Briefly explain the satisfied, violated or unknown conditions. If all are satisfied, say so.
-C4-budget review:
-Review whether this candidate is a sensible next step for the task. Reply Yes or No. Do not use a supplied precondition checklist.
-C4-budget explanation:
-Briefly explain whether to retain or revise this candidate based on the task and current knowledge.
-\end{lstlisting}
-\endgroup
+C3ではVH失敗後の知識へ更新し，VHの失敗応答JSONを理由に添えて修復する．C1-budgetはListing~\ref{prompt3}で条件をレビューし，充足・違反・情報不足の説明を求める．条件辞書にない操作では形式判定を行う．C4-budgetは環境・タスク・候補を提示し，タスクの次行動として妥当かをレビューさせ，保持または修正の理由を求める．両budget条件ともレビューがYesでも再生成し，説明応答をそのまま理由として渡す．生成・レビュー・説明・再生成を各256トークン上限とし，終了判定は別要求とする．両条件のレビュー・説明文の全文は付録B「比較条件固有のプロンプト」に示す．
 
 \begin{table}[tb]
 \caption{構成要素比較の成功数（各条件4タスク$\times$3反復，分母12）}\label{tab:step4_pilot}
@@ -131,21 +88,5 @@ C1とC0の成功数の差はminiで1件，4oで0件だった．C2とC1ではmini
 \end{table*}
 事後照合方式は候補実行後に保存グラフを比較し，状態まで一致したのは3・7番だった．接頭列方式と復元方式の成功は，実行直前に状態照合を通過した候補のVH成功を表す．未実行は状態不一致，--は前段階で通過したため復元対象外である．未再現の1・2・5番はFACING関係，4番はcupcakeの位置・姿勢とON関係が不一致だった．状態差の個別値と記録グラフは\path{Paper/vh_aligned_prefix/}と\path{Paper/vh_clean_restore/}で公開する．
 
-\subsubsection{判定応答と違反説明の人手確認}\label{sec5.review}
+\subsubsection{判定応答・未充足条件・再生成の例}\label{sec5.review}
 前提条件の判定応答と，未充足条件を列挙する別要求の応答を区別する．例えば状態変化\texttt{test\_task6}，C1・GPT-4o・反復0・step 4では，ON状態のlightswitch 261に対する候補\texttt{[SWITCHON] <lightswitch> (261)}にNoを返し，未充足条件の要求には\texttt{<lightswitch> (261) is OFF.}を返し，\texttt{[WALK] <lightswitch> (427)}へ再生成した．OFFという文は「満たされない条件」を列挙する要求への応答であり，現在状態をOFFと断定した文とは限らない．状態だけでなく，どの要求への応答かを踏まえて説明を評価する必要がある．
-
-判定応答を対象とした代表8件の票には，著者ugaiが2026年9月7日に全件「判断不能」，根拠「情報が不十分」と記入した．この票は\texttt{precondition}が対象であり，別要求\texttt{unmet}の違反説明の評価とは区別する．8件すべてに保存された\texttt{unmet}の応答全文・要求文・対応状態を示した著者確認では，最終記入は「正しい」1件・「誤り」7件だった．採点基準の説明と個別例の整合性照会をAI支援で複数回行った後の，同一著者による記入結果である．一部の根拠には未充足条件の列挙という評価対象との対応に曖昧さが残る．自動作成した仮ラベルも人手結果に含めない．採点基準は，未充足条件の列挙と網羅が妥当なら「正しい」，部分的な妥当性と誤り・欠落があれば「一部正しい」，主要説明が不適切なら「誤り」，資料不足なら「判断不能」とした．初回は現在状態との一致として正しい2件・誤り6件と採点されたため，別票で再確認した．例えば\ref{tab:replay_summary}の4番では非保持を示す状態が「誤り」の根拠として記され，6・8番では近接が必要という根拠が記されたが，それらと未充足条件の列挙を採点する基準との対応に曖昧さが残る．応答と根拠の例を\ref{tab:review_examples}に示す．応答全文と著者記入の根拠は\path{Paper/human-unmet-review/semantic_review.csv}で公開する．これは\ref{sec5.cases}の4タスクの説明内容の確認とも別の作業である．
-
-\begin{table*}[tb]
-\caption{違反説明と著者記入の根拠の例（番号は\ref{tab:replay_summary}と共通）}\label{tab:review_examples}
-\centering\small
-\begin{tabular}{rlp{.36\textwidth}p{.43\textwidth}}
-\hline
-番号 & 著者ラベル & 未充足条件の応答 & 著者記入の根拠 \\
-\hline
-4 & 誤り & You are holding \textless{}cupcake\textgreater{} (195) in your right hand or left hand. & cupcake (196) and cupcake (195) are ON the desk (108). \\
-6 & 誤り & You are close to \textless{}fridge\textgreater{} (103). & You are INSIDE the kitchen (11). しかし、冷蔵庫に近いも必要 \\
-8 & 誤り & You are close to \textless{}fridge\textgreater{} (103). & You are INSIDE the kitchen (11).だが冷蔵庫に近いも必要 \\
-\hline
-\end{tabular}
-\end{table*}

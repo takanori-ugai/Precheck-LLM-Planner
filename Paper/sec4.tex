@@ -1,275 +1,83 @@
-\section{提案手法} \label{sec4}
-本章では，五つのコンポーネントから構成される提案手法について述べる．提案手法は，LLMとシミュレータから取得した家庭環境知識を用いて，タスクを実行するためのアクションを逐次的に生成する．さらに，LLMを用いて生成されたアクションの前提条件を検証し，違反と判定した場合には代替アクションを1回再生成する．提案手法の構成図を~\ref{proposed_method}に示す．以下の詳細仕様は公開された\texttt{single-prompt.ipynb}および\texttt{multi-prompts.ipynb}のコードに基づく．このコードと各実験条件との対応については\ref{sec5.provenance}に制約を述べる．
+\section{提案手法}\label{sec4}
 
-\begin{figure}[t]
-  \begin{center}
-    \includegraphics[width=8cm]{figures/proposed_method.pdf}
-    \caption{提案手法の構成．図は処理の概略を表し，終了判定・上限判定の順序はAlgorithm~\ref{alg:public_run}に従う．}
-    \label{proposed_method}
-  \end{center}
+VHを用いて指示に対する行動を逐次生成する．各周回で最新グラフから環境知識を作り，終了判定，候補生成，前提条件判定，必要時の再生成，VH実行へ進む（図\ref{proposed_method}）．詳細は付録に示す．
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/proposed_method.pdf}
+\caption{逐次行動生成と前提条件検証の構成}
+\label{proposed_method}
 \end{figure}
 
+\subsection{家庭環境知識の取得}
+コードは指示文の名詞と単数形候補に一致するクラスを家屋全体から選び，支持物・容器を1段階だけ追加する．ID，状態，ON／INSIDE，所属部屋，人物の近接と左右の保持関係を文章化する．物体状態は配列の先頭を用い，ONとINSIDEが併存すればONを優先する．計画器に入力する環境知識は，物体の状態と関係を表すテキストである．たとえば状態変化の試行では，スイッチ173に近接してから点灯し，配置では冷蔵庫を開いて把持・格納するたびに保持・包含の関係が変わる．
 
-\subsection{家庭環境知識の取得} \label{sec4.1}
-\ref{proposed_method}の「家庭環境知識の取得」では，シミュレータのグラフをコードで抽出・自然言語化する．この抽出処理自体にLLMは用いない．まずspaCy~\footnote{https://spacy.io/}の\texttt{en\_core\_web\_sm}でタスク文を解析し，品詞がNOUNの語と\texttt{inflection.\allowbreak singularize}による単数形候補を取得する．次に，その語集合に\texttt{class\_name}が一致する物体ノードを家屋全体から選ぶ．文字列一致による選択であり，同義語検索や指示中の修飾関係の解析は行わない．
+\subsection{候補生成，検証と実行}
+事例の選択ではMiniLMで指示名を埋め込み，最大のコサイン類似度の名前を選んで，その名前に属する最長の事例列を用いる．生成時には役割指示，許可操作と書式，事例，環境知識，指示と成功履歴を，一つのuserメッセージ（Single）または五つ（Multi）として1回の呼び出しに渡す．
 
-選択した物体について，状態配列と，出辺のON・INSIDEを走査する．INSIDEの相手が\texttt{bathroom,\allowbreak bedroom, kitchen, livingroom}のいずれかなら所属部屋として扱い，それ以外なら容器として扱う．ONの相手は支持物として扱うが，相手クラスが\texttt{walk}または\texttt{floor}の場合は除外する．\texttt{walk}は公開コード中の文字列をそのまま記したものである．支持物・容器を追加対象として一度だけ展開し，その状態・支持／包含関係・所属部屋を読む．追加対象からさらにノード集合を再帰的に拡張する処理はない．また，既に選択済みのノードが追加対象にも現れると，そのノードの記録を初期化して再走査する．各ON・INSIDE・所属部屋の格納欄は単一値であり，複数の同種関係はグラフの走査順に上書きされる．
+判定では操作名に対応する辞書条件へ物体名とIDを代入してLLMに問い合わせる．応答に部分文字列Yesがあれば実行し，棄却時は別の要求で未充足条件を尋ね，理由を添えて1回だけ再生成する．再生成後は再検証せず実行する．例えばONのスイッチ261に対するSWITCHONは棄却され，未充足のOFF条件が返った後に，スイッチ427へのWALKへ変更された．
 
-エージェントについては，ID 1の出辺から所属部屋，左右の手の保持物，抽出対象へのCLOSE関係を取得する．エージェントのノード状態配列は自然言語化していない．物体が保持する対象の列挙も，走査時の抽出集合に含まれる物体に限られ，全内容物の列挙ではない．
+\subsection{検証条件とVHの実行制約}
 
-自然言語化では物体名とID，状態配列の先頭要素，ONまたはINSIDE関係，所属部屋を文章にする．ONとINSIDEの両方がある場合はONを優先する．所属部屋を得られない物体では基本の説明文を出力せず，保持対象の列挙があればその部分のみを出力する．保持対象が容器の中か支持物の上かは\texttt{CONTAINERS}属性の有無で記述する．位置座標，画像，壁面や床面の任意の関係は入力しない．変換関数の全文と合成入力の例は公開リポジトリの\path{Paper/listings/}に置く．
-
-
-
-\subsubsection{実環境知識の入力例}\label{sec4.real_inputs}
-Listing~\ref{lst:real_state_input}と\ref{lst:real_placement_input}に，
-\ref{sec5.additional}の構成要素比較C1・GPT-4o・反復0から，状態変化\texttt{test\_task6}と配置\texttt{test\_task65}の最初の終了判定へ送信した環境知識を示す．末尾の終了判定指示を除いた全文であり，重複したandも送信内容のままである．
-
-\begingroup
-\capwidth=\linewidth
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true,caption={状態変化task6の環境知識全文},label=lst:real_state_input]
-The current states in the home are as follows:
-The lightswitch (71) is ON and and is INSIDE the bathroom (11).
-The lightswitch (173) is OFF and and is INSIDE the bedroom (73).
-The lightswitch (261) is ON and and is INSIDE the kitchen (205).
-The lightswitch (427) is OFF and and is INSIDE the livingroom (335).
-You are INSIDE the kitchen (205).
-\end{lstlisting}
-\endgroup
-
-人物の初期位置は$(-2.41545,1.25,-7.44353151)$である．WALKでlightswitch 173へ移動すると人物の所属がbedroom 73となり，対象へのCLOSE関係が付加された．続くSWITCHONで173はOFFからONへ変化した．部屋・物体ID・現在状態を併せて提示することで，同名物体の区別と部屋をまたぐ行動を扱う．
-
-\begingroup
-\capwidth=\linewidth
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true,caption={配置task65の環境知識全文},label=lst:real_placement_input]
-The current states in the home are as follows:
-The plum (53) is ON the kitchencounter (92) and and is INSIDE the kitchen (11).
-The plum (54) is ON the kitchencounter (92) and and is INSIDE the kitchen (11).
-The fridge (103) is CLOSED and and is INSIDE the kitchen (11).
-The kitchencounter (92) is CLOSED and is INSIDE the dishwasher (104) and and is INSIDE the kitchen (11).
-plum (53) and plum (54) are ON the kitchencounter (92).
-You are INSIDE the bedroom (211).
-
-\end{lstlisting}
-\endgroup
-人物の初期位置は$(9.582918,1.25,-4.21981239)$である．この試行ではfridge 103へのOPENでCLOSEDがOPENへ変わり，plum 53へのGRABでON kitchencounter 92が削除されて人物のHOLDS\_RHが付加された．続くPUTINで保持関係が削除され，plum 53からfridge 103へのINSIDE関係が付加された．入力中のkitchencounter 92に関する記述は，取得グラフの状態とdishwasher 104へのINSIDE辺に基づく．抽出文と行動前後のグラフは，各試行の\path{Paper/vh_step4/runs/}内のログで対応付けられる．
-
-\subsection{タスク完了の判定} \label{sec4.2}
-\begin{figure*}[tb]
-    \begin{lstlisting}[caption=「タスク完了の判定」で用いるプロンプトテンプレート, label=prompt1]
-The current states in the home are as follows: 
-@\textcolor{red}{\textit{[ Home environment knowledge ]}}@
-
-If the following task has already completed based on the current status, output "End"; otherwise, output "Continue".
-Task: @\textcolor{red}{\textit{[ Task description ]}}@
-    \end{lstlisting}
-\end{figure*}
-
-\begin{figure*}[tb]
-    \begin{lstlisting}[caption=「アクションステップ生成」で用いるプロンプトテンプレート, label=prompt2]
-You need to generate a next action step for completing a household task.
-
-Allowed actions: @\textcolor{red}{\textit{[ Allowed actions ]}}@
-Output format: @\textcolor{red}{\textit{[ Output format ]}}@
-
-Example Task: @\textcolor{red}{\textit{[ An example Task ]}}@
-@\textcolor{red}{\textit{[ Action plan for the example task ]}}@
-
-The current states in the home are as follows: 
-@\textcolor{red}{\textit{[ Home environment knowledge ]}}@
-
-Generate a only next action step to complete the following task and output only that.
-Task: @\textcolor{red}{\textit{[ Task description ]}}@
-Step1:
-    \end{lstlisting}
-\end{figure*}
-
-\ref{proposed_method}の「タスク完了の判定」では，LLMが家庭環境知識に基づき，タスクが完了しているかを判定する．
-
-Listing~\ref{prompt1}はMulti Promptsにおける入力の内容を示す．実装では環境知識に終了判定文を連結し，systemメッセージと一つのuserメッセージで問い合わせる．Single Promptでは終了判定文の文面が異なる．メッセージの構成を\ref{tab:prompt_calls}に示す．空白・改行を含む組立てコードは\path{Paper/listings/prompt_spec.py}で公開する．
-
-出力が文字列``End''と完全一致した場合に通常の採点へ進む．前後の空白を除去する処理はない．参照列長が0の場合は，最初の出力が``End''ならゴールグラフを再確認せず成功，``Continue''なら上限到達による失敗として返す．これ以外の出力に対する専用の再問い合わせ処理はなく，行動生成へ進む．
-
-行動のカウンタは1から開始し，成功実行の後に上限を検査し，上限未満なら1加算する．上限に達した場合は次の完了判定を行わず失敗として返す．したがって，上限ちょうどの行動でゴールに達した場合も成功にはならない．全体の判定順序をAlgorithm~\ref{alg:public_run}に，上限の算出方法を\ref{sec5.2}に示す．
-
-
-\subsection{アクションステップ生成} \label{sec4.3}
-
-\ref{proposed_method}の「アクションステップ生成」では，LLMと家庭環境知識を用いて，タスクを達成するために必要な次のアクションステップを一つ生成する．
-
-本コンポーネントで用いるプロンプトテンプレートをListing~\ref{prompt2}に示す．本プロンプトテンプレートは，「実行可能なアクションとその出力形式（Listing~\ref{prompt2}の3行目と4行目）」，「One-shot学習用の例（タスクと行動計画）（Listing~\ref{prompt2}の6行目と7行目）」，「家庭環境知識（Listing~\ref{prompt2}の10行目）」，「タスクとアクションの実行履歴（Listing~\ref{prompt2}の13，14行目）」の四つの要素から構成される．
-
-これらに冒頭の生成指示を加えた5要素を，Single Promptでは一つのuserメッセージに連結し，Multi Promptsでは順序を保った五つのuserメッセージとして渡す．これとは別に，両方式ともsystemメッセージ1件を付ける．どちらも，次の行動を生成する呼び出しは1回である．Multi Promptsは，要素ごとにLLMの応答を得てから次を提示する方式ではない．各周回で更新した環境知識と，それまでに実行成功した行動履歴からメッセージを作り直す．修正前の候補行動や過去の前提条件判定は次周回の実行履歴には追加しない．
-
-事例検索には\texttt{sentence-transformers/\\all-MiniLM-L6-v2}を用いる．事例集合の異なるタスク名を埋め込み，入力タスク名とのコサイン類似度が最大の1名を選ぶ．同名の事例が複数ある場合は最長の参照行動列を採択する．長さ同点はJSON中で先に現れる事例を選ぶ．検索の候補名は公開コードで\texttt{set}からリストへ変換されるため，類似度同点時の候補順序は固定されていない．シーン，初期状態，ゴールIDは検索に用いない．
-
-
-
-\subsection{前提条件の検証} \label{sec4.4}
-\begin{figure*}[tb]
-  \begin{center}
-    \includegraphics[width=\textwidth]{figures/Precheck.pdf}
-    \caption{前提条件の検証とアクションステップ再生成の概要．公開実装は再生成を1回行い，再生成後の行動は再検証せず実行する．}
-    \label{Precheck}
-  \end{center}
-\end{figure*}
-
-\begin{figure*}[tb]
-    \begin{lstlisting}[caption=\ref{Precheck}の「前提条件の検証」における「プロンプトB」の生成に用いるプロンプトテンプレート, label=prompt3]
-The current states in the home are as follows: 
-@\textcolor{red}{\textit{[ Home environment knowledge ]}}@
-
-If the current status satisfies the preconditions, output "Yes"; otherwise, output "No".
-Preconditions: @\textcolor{red}{\textit{[ Preconditions ]}}@
-    \end{lstlisting}
-\end{figure*}
-
-\begin{figure*}[tb]
-    \begin{lstlisting}[caption={\ref{Precheck}の「満たされていない前提条件の特定」における「プロンプトC」の生成に用いるプロンプトテンプレート}, label=prompt4]
-Which the preconditions are not satisfied?
-Output only that.
-Preconditions: @\textcolor{red}{\textit{[ Preconditions ]}}@
-    \end{lstlisting}
-\end{figure*}
-
-\ref{proposed_method}の「前提条件の検証」では，LLMを用いて，生成されたアクションステップを実行するための前提条件を，現在の状況が満たしているかどうかを検証する．さらに，前提条件を満たしていなかった場合には，満たされていない前提条件を特定し，それに基づいてアクションステップの再生成を行う．一連のプロセスの概要を~\ref{Precheck}に示す．
-
-初めに，Listing~\ref{prompt3}の環境知識，判定指示，前提条件文を一つのuserメッセージで与える．この呼び出しにsystemメッセージは付けない．前提条件文は\texttt{precondition.\\json}から操作名をキーとして選び，対象名・IDを代入する．公開コードは出力に大文字小文字を区別した部分文字列``Yes''が含まれれば充足とし，それ以外は違反条件の特定へ進む．厳密な二値応答の検証ではない．違反条件の特定には判定時のuser入力とassistant出力を履歴として与え，Listing~\ref{prompt4}の問い合わせを追加する．実際の連結では``Output only that.''と条件文の間に改行を追加しない．
-
-条件辞書がJSON形式で保存されていることと，条件をコードで真偽評価することは異なる．本節の提案手法はLLM判定であり，\ref{sec5.additional}のC2／C5で用いる記号検証と診断用ラベル生成は比較条件と診断用評価の仕様である．また，判定応答と未充足条件の応答は別の要求であり，説明内容を評価する際にも区別する（\ref{sec5.review}）．
-
-違反条件の特定後は，Listing~\ref{prompt5}の内容で再生成を行う．行動生成時のuser入力，候補行動のassistant出力，違反理由のuser入力を履歴とし，タスク・実行履歴・次のステップ番号を含む指示の``Generate''を``Regenerate''へ置換したuser入力を追加する．前提条件判定用の履歴全体を再生成へ引き継ぐ処理ではない．
-
-操作名が条件辞書にない場合は，違反条件の特定を行わず，形式不正というフィードバックで再生成する．空白区切りの引数解析は単純であり，不正な引数数等による例外を包括的に捕捉する実装ではない．いずれの再生成経路も1回で終了し，得られた行動を再検証せず実行する．
-
-%\capwidth=\linewidth
-%\lstinputlisting[caption={「満たされていない前提条件の特定」で用いるプロンプトテンプレート（~\ref{precheck}のプロンプトC）},float=tb,label=prompt4-2]{"./listings/Listing4.txt"}
-
-
-\begin{figure*}[tb]
-    \begin{lstlisting}[caption=\ref{Precheck}の「アクションステップ再生成」における「プロンプトD」の生成に用いるプロンプトテンプレート, label=prompt5]
-'@\textcolor{red}{\textit{[ Generated action step ]}}@' can not execute, because it is not satisfied the following precondition.
-@\textcolor{red}{\textit{[ Unmet preconditions ]}}@
-
-Regenerate a only next action step to complete the following task and output only that.
-Task: @\textcolor{red}{\textit{[ Task description ]}}@
-@\textcolor{red}{\textit{[ Action execution history ]}}@
-Step n: 
-    \end{lstlisting}
-\end{figure*}
-
-
-\subsubsection{呼び出しごとの入力と履歴}\label{sec4.prompt_calls}
-\ref{tab:prompt_calls}にrole・入力・履歴・分岐をまとめる．通常の未完了周回におけるLLM呼び出しは，検証なしで2回，検証を通過すれば3回，違反条件の特定と再生成まで進めば5回である．操作名が条件辞書にない場合は条件判定・違反特定を経ず再生成するため3回となる．最初の完了判定で終了する周回は1回である．
+表\ref{tab:condition-summary}に実装が検査する条件を示す．候補を空白で分割し，5トークンなら対象物と配置先の2つを条件文に代入し，それ以外は1つの対象を代入する．公式Actions文書と公開Pythonグラフ実行器を用いて条件を照合した．例えば，SWITCHONでは対象のOFFと近接を照合したが，スイッチ属性の確認は実行器が担う．また，PUTINで用いる「CLOSEDでない」という条件に対し，公開実行器は開閉可能な置き先にOPENを要求する．詳細は付録に示す．
 
 \begin{table*}[tb]
-\caption{各呼び出しの役割・入力・履歴と分岐}\label{tab:prompt_calls}
 \centering\small
-\begin{tabular}{p{.17\textwidth}p{.47\textwidth}p{.25\textwidth}}
+\caption{候補行動の前提条件と実装の判定範囲}
+\label{tab:condition-summary}
+\begin{tabular}{lp{.31\textwidth}p{.39\textwidth}}
 \hline
-呼び出し & 入力メッセージ & 出力の利用 \\
+操作 & 辞書が検査する条件 & 結果の解釈に関わる実行制約の例 \\
 \hline
-完了判定 & system（末尾空白なし），user（環境＋判定指示＋タスク） & Endとの完全一致．参照列長0ではContinueとの完全一致も確認．\\
-行動生成Single & system（末尾空白なし），user（5要素を連結） & 生成した1行動を検証または実行．\\
-行動生成Multi & system（末尾空白あり），5個のuser（役割指示，許可操作・形式，事例，環境，タスク・成功履歴・次ステップ） & 1回の呼び出しから1行動を得る．\\
-前提条件判定 & user（環境＋判定文＋対象を代入した条件） & 部分文字列Yesを含めば充足．\\
-違反条件特定 & system（末尾空白あり），直前の判定入力userと出力assistant，追加問い合わせuser & 違反理由のフィードバックを作る．\\
-再生成 & system（末尾空白あり），行動生成時のuser群，候補assistant，理由user，再生成指示user & 1回だけ生成し，再検証せず実行．\\
+WALK & 対象を保持していない & 人物の座位や対象への到達可能性 \\
+GRAB & 対象へ近接し，対象を保持していない & 把持可能属性，空き手，容器の開閉 \\
+SWITCHON／SWITCHOFF & 対象へ近接し，対象がOFF／ON & スイッチ属性 \\
+OPEN／CLOSE & 対象へ近接し，対象がCLOSED／OPEN & 開閉可能属性や空き手 \\
+PUT & 対象を保持し，配置先へ近接 & シミュレータによる配置先と操作の適合性 \\
+PUTIN & PUTの2条件に加え，配置先がCLOSEDでない & 開閉可能な配置先がOPENであること \\
 \hline
 \end{tabular}
 \end{table*}
 
-\subsection{アクション実行} \label{sec4.5}
-\ref{proposed_method}の「アクション実行」では，生成したアクションステップをシミュレータ上で実行する．また，実行に成功した場合には，実行したアクションステップを実行履歴として\ref{proposed_method}の「アクションステップ生成」で用いるプロンプトの末尾に追加する．その後「家庭環境知識の取得」を再度行い，処理が終了するまで一連のプロセスを繰り返す．なお，アクションの実行に失敗した場合も処理を終了する．
+\subsection{終了判定と実行}
+終了判定は厳密な\texttt{End}を採用する．通常の未完了周回のLLM呼び出しは検証なしで2回，検証通過で3回，違反説明と再生成まで行うと5回である．未登録の操作名は形式不正として直接再生成するため3回，最初の終了判定で停止すれば1回となる．実行成功した行動を次周回の履歴に加える．
 
-実装は行動文字列に\texttt{<char0>}を付与し，\texttt{render\_script}を\texttt{find\_solution=False}で呼ぶ．失敗した行動は保存列に追加しない．PreCheckなしのアブレーションは検証と再生成の分岐全体をスキップし，生成行動を直接実行する．
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=.86\textwidth]{figures/Precheck.pdf}
+\caption{候補の検証・違反説明・再生成のメッセージの流れ}
+\label{fig:precheck-flow}
+\end{figure*}
+
+図\ref{fig:precheck-flow}に検証から再生成までのメッセージの流れを示す．前提条件判定には抽出知識と対象IDを代入した条件文を渡す．未充足条件を尋ねる要求には，その判定入力と判定応答を含める．再生成時は，元の生成メッセージに候補行動と未充足条件の応答を加え，同じステップを作り直す．次の周回へ引き継ぐのはVHで成功した行動の履歴である．
 
 \begin{algorithm*}[tb]
-\caption{公開実装の1タスクの処理（正常に解析できる入力について）}\label{alg:public_run}
+\caption{1タスクの逐次実行と停止条件}
+\label{alg:short-run}
 \begin{algorithmic}[1]
-\Require タスクインスタンス$T$，検証使用フラグ$p$
-\State シーン$T.scene-1$を初期化し，状態配列を上書きして初期部屋にエージェントを配置
-\State 指示中の関連名詞$R$と検索事例$E$を取得
-\State $M\gets 2|T.action\_scripts|$，$n\gets1$，成功実行履歴$H\gets[]$
-\While{true}
-  \State $G\gets\operatorname{GetEnvironmentGraph}()$
-  \State $K\gets\operatorname{Serialize}(\operatorname{Extract}(G,R))$
-  \State $c\gets\operatorname{LLMEndCheck}(K,T.task)$
-  \If{$c$が文字列Endと完全一致}
-    \If{$n=1$かつ$M=0$}
-      \State \Return Success，$H$ \Comment{グラフの採点を省略する特例}
-    \EndIf
-    \State グラフを再取得して通常のゴール採点を行い，SuccessまたはErroneous Terminateと$H$を返す
-  \ElsIf{$c$がContinueと完全一致，かつ$M=0$}
-    \State \Return Reaching Maximum Attempts，$H$
+\Require タスク$T$，検証フラグ$p$
+\State シーンと物体状態を初期化し，参照列長の2倍を予算$M$とする
+\State 成功行動履歴を空とし，実行番号$n\gets1$
+\While{継続}
+  \State VHグラフから環境知識$K$を再取得し，終了判定を要求
+  \If{応答が\texttt{End}}
+    \State $n=1$かつ$M=0$なら成功，それ以外はゴール照合で成功／未達終了
+  \ElsIf{応答が\texttt{Continue}かつ$M=0$}
+    \State 上限到達で終了
   \EndIf
-  \State $a\gets\operatorname{LLMGenerate}(K,T.task,E,H,n)$
-  \If{$p$}
-    \If{$a$の操作名が条件辞書にない}
-      \State $a\gets\operatorname{LLMRegenerate}(a,\text{形式不正},K,T.task,E,H,n)$
-    \Else
-      \State $q\gets\operatorname{LLMPreCheck}(K,\operatorname{BindConditions}(a))$
-      \If{$q$に部分文字列Yesが含まれない}
-        \State $u\gets\operatorname{LLMUnmetConditions}(K,q,a)$
-        \State $a\gets\operatorname{LLMRegenerate}(a,u,K,T.task,E,H,n)$
-      \EndIf
-    \EndIf
+  \State $K$，指示，事例，履歴から候補$a$を1件生成
+  \If{$p$が有効}
+    \State 未登録の操作は形式不正として1回再生成
+    \State 辞書にある操作は前提条件を判定し，棄却時は未充足条件を添えて1回再生成
   \EndIf
-  \State $s\gets\operatorname{Execute}(a)$ \Comment{再生成後も再検証しない}
-  \If{$s$が成功でない}
-    \State \Return Execution Failure，$H$
-  \EndIf
-  \State $a$を$H$とプロンプト内の実行履歴に追加
-  \If{$n\geq M$}
-    \State \Return Reaching Maximum Attempts，$H$
-  \EndIf
+  \State $a$または代替行動をVHで実行し，失敗なら終了
+  \State 成功行動を履歴に加え，$n\ge M$なら上限到達で終了
   \State $n\gets n+1$
 \EndWhile
 \end{algorithmic}
 \end{algorithm*}
 
+\paragraph{終了と採点の境界}
+終了判定と前提条件判定は独立した要求である．前者がゴール未達のまま\texttt{End}を返した場合，アクションを生成せず，通常のゴール照合で未達終了となる．実行失敗は直ちに終了する．Algorithm~\ref{alg:short-run}に示すように，上限判定は成功行動を履歴に加えた直後に行うため，その行動でタスクを達成していても上限到達に分類される場合がある．
 
-\subsection{実装} \label{sec4.6}
-本節では，提案手法の実装について述べる．
-提案手法の実装で用いるシミュレータに必要な機能条件を以下に示す．
-
-\begin{itemize}
-    \item シミュレータの内部データとして，完全な家庭環境知識を取得することが可能であり，それには物体の状態や物体間の関係，エージェントと物体間の関係が表現されている．
-    \item 前進や回転，アームを動かすなどの細かい動作でエージェントを動作させるのではなく，対象物とその識別番号を指定することで移動やインタラクションが可能な高レベルのコマンドが用意されている．
-    \item アクションを実行するための前提条件が定義されている．
-\end{itemize}
-
-本研究では，これらの条件を満たすシミュレータとしてVirtualHome (VH)~\cite{Puig_2018_CVPR}のバージョン2.3を用いて提案手法を実装した．
-VHは，高レベルのコマンドが提供されているのが特徴的である．一方，他のシミュレータでは，細かい動作でエージェントを動かすことが多い．
-また，VHの家屋は，4から5の複数の部屋で構成されており，多くの部屋や物体が存在する環境下で，実験を行うことが可能である．
-
-VHは，仮想家庭内で活動をシミュレートすることを目的としたシミュレータである．VHの環境は，JSON形式のグラフ構造として表されている．環境内に存在するオブジェクトのリストを``nodes''キーの値として記述し，部屋や物，またそれらに関する識別番号，位置座標，物の状態といったセマンティックデータを定義している．また，``nodes''キーの値として記述された各オブジェクトの識別番号を指定し，二つのオブジェクトの関係のリストを``edges''キーの値として定義している，
-
-VHでは，一連のアクションステップを記述したアクションスクリプトに基づいて，エージェントを行動させることができる．各ステップは操作，対象名，対象IDで構成される（例：[WALK] $\langle livingroom\rangle$ (336)）．公開された\texttt{precondition.json}は8操作の自然言語条件を保持する．例えばSWITCHONでは対象への近接とOFF状態，PUTINでは対象物の保持，配置先への近接，配置先がCLOSEDでないことを要求する．全条件を\ref{tab:condition_source_scope}に示す．
-
-前提条件の説明と条件文の照合には，VH v2.3の公式Actions文書\footnote{\url{http://virtual-home.org/documentation/master/kb/actions.html}}と，公式リポジトリの\texttt{resources}\footnote{\url{https://github.com/xavierpuigf/virtualhome/tree/master/virtualhome/resources}}を参照資料として用いた．Actions文書は各操作の引数，前提条件，実行後の変化を示し，\texttt{resources}は物体の属性と取り得る状態を示す．本実装では，近接，左右の手による保持，ON／OFF，OPEN／CLOSEDを操作別の固定した自然言語条件として\texttt{precondition.json}に保持し，対象名・IDを代入してLLMへ提示する．例えばPUTINの保持・配置先への近接・配置先がCLOSEDでないという3条件は，同文書のPutInに対応する．GRABの非保持条件は公開Pythonグラフ実行器の重複把持検査とも照合した．各操作の採用条件と公式資料との対応を\ref{tab:condition_source_scope}に示す．
-
-\subsubsection{公式資料と前提条件辞書の対応}\label{sec4.condition_sources}
-\ref{tab:condition_source_scope}に8操作・16条件を示す．
-条件文は操作名で選び，空白区切りの操作文字列が5トークンならObject1／Object2に，それ以外ならObjectに対象名・IDを代入する．
-
-\begin{table*}[tb]
-\caption{8操作の前提条件辞書と公式資料の対応}\label{tab:condition_source_scope}
-\centering\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{p{.12\textwidth}p{.29\textwidth}p{.49\textwidth}}
-\hline
-操作 & 辞書が採用する条件 & 公式Actions文書および公開コードとの対応 \\
-\hline
-WALK & 対象を左右どちらの手にも保持していない & Walkの非把持条件に対応．同項には非座位と到達可能性も記載されている． \\
-GRAB & 対象に近接し，対象を保持していない & Grabに近接条件が記載されている．非保持は公開コードの\texttt{GrabExecutor.check\_grabbable}による重複把持の拒否と対応付けた．同項には把持可能属性，到達可能性，空いた手も記載されている． \\
-SWITCHON & 対象に近接し，対象がOFF & SwitchOnの近接・OFF条件に対応．同項にはスイッチ属性も記載されている． \\
-SWITCHOFF & 対象に近接し，対象がON & SwitchOffの近接・ON条件に対応．同項にはスイッチ属性も記載されている． \\
-OPEN & 対象に近接し，対象がCLOSED & Openの近接・CLOSED条件に対応．同項には開閉可能属性，到達可能性，空いた手も記載されている． \\
-CLOSE & 対象に近接し，対象がOPEN & Closeの近接・OPEN条件に対応．同項には開閉可能属性，到達可能性，空いた手も記載されている． \\
-PUT & 対象物を保持し，配置先に近接 & Putの2条件に対応．文書のプログラム構造では\texttt{put}，同項の例とPython実行器では\texttt{putback}という表記を用いる． \\
-PUTIN & 対象物を保持し，配置先に近接し，配置先がCLOSEDでない & PutInの3条件に対応．Python実行器の\texttt{\_check\_puttable}では，開閉可能属性のある配置先にOPENを要求する． \\
-\hline
-\end{tabular}
-\end{table*}
-
-\texttt{resources/properties\_data\_unity.json}はUnity側の物体属性，\texttt{properties\_data.json}はPythonグラフ実行器側の属性，\texttt{object\_states.json}は物体が取り得る状態の確認に用いた．例えばUnity側ではlightswitchに\texttt{HAS\_SWITCH}，fridgeに\texttt{CAN\_OPEN}と\texttt{CONTAINERS}，plumに\texttt{GRABBABLE}が定義されている．状態資料にはlightswitchのON／OFFとfridgeのOPEN／CLOSEDが含まれる．GRABの非保持条件の補足照合に用いた公開\texttt{execution.py}は実行履歴の把持記録を検査し，本辞書は左右の保持関係を用いる．各試行の現在状態は実行時グラフから抽出し，実行成否はVHの応答で評価する．
+条件辞書は8操作の自然言語条件からなる．たとえばSWITCHONには対象への近接とOFF，PUTINには対象の保持・配置先への近接・配置先がCLOSEDでないことを要求する．VHの公開コードには，操作可能属性や開閉可能な配置先がOPENであることなども現れる．条件辞書は候補の検証に用いる一部の条件を表し，VH上の実行成否はシミュレータの応答で評価する．

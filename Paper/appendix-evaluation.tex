@@ -2,7 +2,7 @@
 本付録では，S1・S6を状態変化のtest\_task1・test\_task6，P1・P65を配置のtest\_task1・test\_task65の略記とする．miniはGPT-4o mini，4oはGPT-4oを表す．
 
 \subsection{データの分布と行動列長}
-表\ref{tab:coverage_internal}にシーン・初期部屋の周辺分布を示す．各区分の合計は状態変化のテスト312・事例152，配置のテスト103・事例51となる．部屋は人物の初期配置先であり，物体検索の範囲ではない．周辺分布を組合せの全網羅と解釈しない．
+表\ref{tab:coverage_internal}にシーン・初期部屋の周辺分布を示す．各区分の合計は状態変化のテスト312・事例152，配置のテスト103・事例51となる．この表の部屋は人物の初期配置先を表す．物体の検索範囲はシーン全体であり，実際に用いた組合せは付録Cに示す．
 \begin{table*}[tb]
 \caption{シーン・初期部屋別のインスタンス数}\label{tab:coverage_internal}
 \centering\small
@@ -26,7 +26,7 @@
 \end{tabular}
 \end{table*}
 
-表\ref{tab:all_outcome_lengths}では成功集合と失敗集合を分け，参照平均も各行と同じ集合から計算した．件数0の平均は「--」とする．表\ref{tab:common_success_internal}は検証あり／なしの両条件で成功したインスタンスだけを対応付けた平均である．成功集合の違いを除く記述的比較であり，成功率や失敗試行を含む総コストの比較ではない．
+表\ref{tab:all_outcome_lengths}では成功集合と失敗集合を分け，参照平均も各行と同じ集合から計算した．件数0の平均は「--」とする．両条件で成功した試行の平均列長差は，成功率差と同じ条件順で図\ref{fig:paired-effects}右に示す．
 \begin{table*}[tb]
 \caption{全18条件の成功・失敗別行動列長（参照平均も各行と同じ集合で計算）}\label{tab:all_outcome_lengths}
 \centering\small
@@ -56,34 +56,16 @@
 \hline
 \end{tabular}
 \end{table*}
-\begin{table*}[tb]
-\caption{検証あり／なしの共通成功集合における平均行動列長}\label{tab:common_success_internal}
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lllrrrr}
-\hline
-タスク & 提示 & モデル & 共通成功数 & 検証あり & 検証なし & 参照 \\
-\hline
-状態 & Single & mini & 161 & 3.826 & 3.919 & 3.627 \\
-状態 & Single & 4o & 220 & 3.777 & 3.886 & 3.909 \\
-状態 & Multi & mini & 186 & 4.027 & 4.220 & 3.796 \\
-状態 & Multi & 4o & 267 & 3.584 & 3.678 & 3.888 \\
-配置 & Single & mini & 42 & 8.119 & 7.571 & 8.333 \\
-配置 & Single & 4o & 64 & 8.734 & 8.703 & 9.078 \\
-配置 & Multi & mini & 36 & 7.694 & 7.306 & 8.000 \\
-配置 & Multi & 4o & 78 & 8.872 & 8.397 & 9.346 \\
-\hline
-\end{tabular}
-\end{table*}
+
 
 \subsection{構成要素比較の実行設定}\label{app:execution_conditions}
-実行制御側はPython 3.12.3，spaCy 3.7.5，en\_core\_web\_sm 3.7.1，inflection 0.5.1，NumPy 1.26.4，requests 2.32.4を用いた．Windows上のVHへ接続し，シーン番号から1を引いて初期化し，タスクの状態配列を上書きした後，表\ref{tab:fixed_positions_internal}の座標に人物を配置した．同じ位置の参照列実行を比較基準とし，API要求前に記号状態と全ノードの位置・姿勢を照合した．通信クライアントのコミットは\texttt{58970fd80951c2eaa1af713e0917d1a105353ad8}である．接続先VHのバイナリ版は独立には確認できておらず，シーン・IDの互換性と状態照合を確認した範囲の評価である．
+実行制御側はPython 3.12.3，spaCy 3.7.5，en\_core\_web\_sm 3.7.1，inflection 0.5.1，NumPy 1.26.4，requests 2.32.4を用いた．Windows上のVHへ接続し，シーン番号から1を引いて初期化し，タスクの状態配列を上書きした後，表\ref{tab:fixed_positions_internal}の座標に人物を配置した．同じ位置の参照列実行を比較基準とし，API要求前に記号状態と全ノードの位置・姿勢を照合した．通信クライアントのコミットは\texttt{58970fd80951c2eaa1af713e0917d1a105353ad8}である．接続先VHについてはシーン・IDの互換性と状態照合を確認した．バイナリ版は未確認である．
 
-実行時には\texttt{find\_solution=False}，録画あり，カメラは\texttt{PERSON\_FROM\_BACK}とした．アニメーション省略と実行順ランダム化は要求の引数に指定せず，通信APIの既定設定を用いた．インフラ障害をタスク失敗と区別し，API・VH要求の自動再試行は行わない．構成要素比較の240件には通信失敗はなかった．参照列長の2倍を実行予算とし，C3では失敗実行も消費する．C3の失敗後修復は予算が残る場合に限り1回行い，修復後の再失敗では終了する．
+実行時には\texttt{find\_solution=False}，録画あり，カメラは\texttt{PERSON\_FROM\_BACK}とした．アニメーション省略と実行順ランダム化には通信APIの既定設定を用いた．要求は各1回とし，通信障害はタスク上の失敗と区別して記録する．構成要素比較240件の通信失敗は0件だった．参照列長の2倍を実行予算とし，C3では失敗実行も消費する．C3の失敗後修復は予算が残る場合に限り1回行い，修復後の再失敗では終了する．
 
 モデルIDは\texttt{gpt-4o-mini-2024-07-18}と\texttt{gpt-4o-2024-08-06}，temperatureは0，要求ごとの出力上限は256トークンである．反復ごとにタスク・モデルの8ブロックを並べ替え，各ブロック内の10条件も並べ替える．Pythonの疑似乱数生成器をseed 20260907で初期化し，同じ生成器を3反復にわたって用いる．並べ替え前の列挙順はS1，S6，P1，P65，モデルはmini，4o，条件はC0，C1，C2，C3，C1-budget，C4-budget，C5，R-random，R-fixed，R-noneである．
 
-費用は入力・出力トークン数に記録時点の通常単価を掛けて計算した．100万トークン当たりminiは入力0.15・出力0.60米ドル，4oは入力2.50・出力10.00米ドルで，キャッシュ割引を適用しない推定値である．240件の合計は入力1052576・出力30594トークン，1.681766米ドルであり，研究全体の費用ではない．
+費用は入力・出力トークン数に記録時点の通常単価を掛けて計算した．100万トークン当たりminiは入力0.15・出力0.60米ドル，4oは入力2.50・出力10.00米ドルで，通常単価で換算した推定値である．240件の合計は入力1052576・出力30594トークン，推定費用は1.681766米ドルである．
 \begin{table}[tb]
 \caption{固定した人物位置（VH座標）}\label{tab:fixed_positions_internal}
 \centering\small
@@ -163,7 +145,7 @@ P65 & Put all plums on the coffeetable & Put all bananas on the kitchentable & P
 
 C2は抽出辞書を入力とする．近接は抽出対象にIDがなければunknown，保持は左右の手のIDとの一致，状態は配列が空または欠落ならunknownとして判定する．C5は全ノードと人物ID 1のCLOSE・HOLDS\_RH・HOLDS\_LH関係を使う．完全グラフの空状態集合は既知の空集合として扱うため，例えばCLOSEDでないという否定条件をtrueとできる点がC2と異なる．形式不正と条件の情報不足は区別する．
 
-C2／C5はtrueのみを受理し，それ以外は1回の再生成へ進む．C2ではfalseの条件文に続けてunknownの条件を\texttt{Cannot determine from the available knowledge: }という接頭辞付きで列挙する．C5はfalseとunknownの条件文をそのまま列挙する．その文字列をListing~\ref{prompt5}の理由へ代入する．これは物理形状や操作適合性を含むVHの全制約の検査ではない．
+C2／C5はtrueのみを受理し，それ以外は1回の再生成へ進む．C2ではfalseの条件文に続けてunknownの条件を\texttt{Cannot determine from the available knowledge: }という接頭辞付きで列挙する．C5はfalseとunknownの条件文をそのまま列挙する．その文字列を再生成プロンプトの理由へ代入する．判定範囲は辞書の前提条件であり，物理形状や操作適合性はVHの実行結果に反映される．
 
 LLMの正答数はYesを含む受理と上記true／falseの一致を数え，unknownを分母から除く．誤受理はfalseに対する受理，誤棄却はtrueに対する棄却である．終了判定は厳密なEndとゴール充足を照合し，非EndとEnd/Continue以外の書式違反も区別する．
 
@@ -173,7 +155,7 @@ C0・C1・C2・C5および検索条件の生成・終了・再生成メッセー
 The simulator returned failure for this action. The environment knowledge has been refreshed. Revise once.
 \end{lstlisting}
 
-C1-budgetは候補生成の後，Listing~\ref{prompt3}のuser入力だけで条件をレビューする．操作が条件辞書にない場合はsystemを付け，環境文，改行，\texttt{Candidate: }と候補，改行，\texttt{Check the output format. Reply Yes or No.}をuser入力にする．続いて，レビュー時のメッセージ，そのassistant応答，次のuser文を送る．
+C1-budgetは候補生成の後，本文の前提条件判定プロンプトのuser入力だけで条件をレビューする．操作が条件辞書にない場合はsystemを付け，環境文，改行，\texttt{Candidate: }と候補，改行，\texttt{Check the output format. Reply Yes or No.}をuser入力にする．続いて，レビュー時のメッセージ，そのassistant応答，次のuser文を送る．
 \begin{lstlisting}[basicstyle=\ttfamily\scriptsize,columns=fullflexible]
 Briefly explain the satisfied, violated or unknown conditions. If all are satisfied, say so.
 \end{lstlisting}
@@ -193,10 +175,10 @@ Briefly explain whether to retain or revise this candidate based on the task and
 
 物体はapple 101，fridge 102，lightswitch 103，kitchentable 104，部屋はkitchen 900とする．基本状態は全物体に近接，両手は空，fridgeはCLOSED，lightswitchはOFF，appleとkitchentableの状態配列は空で，すべてkitchenに所属する．fridgeだけにCONTAINERS属性を与える．充足例ではSWITCHOFFのみlightswitchをON，CLOSEとPUTINではfridgeをOPEN，PUTとPUTINではappleを保持に変更する．対象はWALK・GRABではapple，SWITCHON・SWITCHOFFではlightswitch，OPEN・CLOSEではfridge，PUTではappleとkitchentable，PUTINではappleとfridgeとする．
 
-各違反例は対応する充足例から，非保持違反ならappleを保持，保持違反なら保持を空，近接違反なら近接集合を空，状態違反ならON/OFFまたはOPEN/CLOSEDを反転する．unknown例では対象状態を欠落させ，自然言語化では状態を述べない．支持・包含関係は付与しない．\ref{app:knowledge}の変換とListing~\ref{prompt3}の要求を用いる．既知の正解はtrue 8入力・false 16入力であり，3反復の正答はminiでtrue 24・false 27の51/72，4oでtrue 24・false 29の53/72だった．
+各違反例は対応する充足例から，非保持違反ならappleを保持，保持違反なら保持を空，近接違反なら近接集合を空，状態違反ならON/OFFまたはOPEN/CLOSEDを反転する．unknown例では対象状態を空欄とし，状態文を省略する．固定入力の関係は，判定対象に必要な近接と保持を指定する．\ref{app:knowledge}の変換と本文の前提条件判定プロンプトを用いる．既知の正解はtrue 8入力・false 16入力であり，3反復の正答はminiでtrue 24・false 27の51/72，4oでtrue 24・false 29の53/72だった．
 
-\subsection{棄却候補の状態照合と人手確認}\label{app:review_conditions}
-表\ref{tab:replay_internal}のrは反復番号，stepは候補を判定したステップを表す．C1はLLM検証，RfはR-fixed，RrはR-randomである．同じID集合の各ノードについてクラス・状態・属性と関係辺を比較し，順序だけの違いを除いた一致を記号一致とする．位置差は全ノードのユークリッド距離の最大，姿勢差は四元数の符号同値を考慮した $\min(\|q_1-q_2\|,\|q_1+q_2\|)$ の全ノード最大である．全ノードに位置・姿勢があり，記号一致，位置差0.001以下，姿勢差0.0001以下の場合だけ状態一致とする．距離は表示桁へ丸める前に判定する．候補実行前にこの検査を行ったものではなく，記録グラフの事後比較である．
+\subsection{棄却候補の状態照合}\label{app:review_conditions}
+表\ref{tab:replay_internal}のrは反復番号，stepは候補を判定したステップを表す．C1はLLM検証，RfはR-fixed，RrはR-randomである．同じID集合の各ノードについてクラス・状態・属性と関係辺を比較し，順序だけの違いを除いた一致を記号一致とする．位置差は全ノードのユークリッド距離の最大，姿勢差は四元数の符号同値を考慮した $\min(\|q_1-q_2\|,\|q_1+q_2\|)$ の全ノード最大である．全ノードに位置・姿勢があり，記号一致，位置差0.001以下，姿勢差0.0001以下の場合だけ状態一致とする．距離は表示桁へ丸める前に判定する．初回は記録グラフを用いて候補実行後に比較した．
 \begin{table*}[tb]
 \caption{棄却候補8件の再実行と状態照合（○：一致または成功，×：不一致または失敗）}\label{tab:replay_internal}
 \centering\small
@@ -217,7 +199,7 @@ Briefly explain whether to retain or revise this candidate based on the task and
 \end{tabular}
 \end{table*}
 
-実行直前照合を条件とする評価を表\ref{tab:replay_gated}に示す．候補の番号・行動・モデル・条件・反復は表\ref{tab:replay_internal}と同じである．各候補につき1回だけ初期化と成功接頭列の再生を行い，記号一致・位置差0.001以下・姿勢差0.0001以下を実行の条件とした．候補判定に用いたグラフの取得を実行前の最後のRPCとし，通過時だけ候補を実行して実行後グラフを取得した．人物追加後の途中グラフ転送や自動再試行は行わない．全8件で初期化照合が通過し，接頭列の計15行動はすべて成功した．候補は2件だけ実行し，6件は状態不一致のため未実行だった．通信エラーとAPI要求は0件で，API費用は0米ドルである．照合通過した2件は接頭行動数0の候補であり，途中状態を復元できたとは結論しない．グラフで観測できない物理内部状態の一致も保証しない．
+実行直前照合を条件とする評価を表\ref{tab:replay_gated}に示す．候補の番号・行動・モデル・条件・反復は表\ref{tab:replay_internal}と同じである．各候補につき1回だけ初期化と成功接頭列の再生を行い，記号一致・位置差0.001以下・姿勢差0.0001以下を実行の条件とした．候補判定に用いたグラフの取得を実行前の最後のRPCとし，通過時だけ候補を実行して実行後グラフを取得した．人物追加後は同じ試行の接頭列を順に実行して照合する．全8件で初期化照合が通過し，接頭列の計15行動はすべて成功した．候補は2件だけ実行し，6件は状態不一致のため未実行だった．通信エラーとAPI要求は0件で，API費用は0米ドルである．照合通過した2件は接頭行動数0の候補であり，照合が通過したのは接頭行動を要しない候補であり，確認範囲はグラフで観測した状態に限る．
 \begin{table}[tb]
 \caption{実行直前照合を条件とした代表候補評価（番号は表\ref{tab:replay_internal}に対応）}\label{tab:replay_gated}
 \centering\small
@@ -237,9 +219,7 @@ Briefly explain whether to retain or revise this candidate based on the task and
 \end{tabular}
 \end{table}
 
-判定応答の人手確認では，上記8候補について同じステップの抽出知識・完全グラフ・条件辞書と判定応答を照合するよう依頼した．ラベルは，主要主張が状態と一致し重要な見落としがない場合を「正しい」，一部は一致するが重要な誤り・見落としがある場合を「一部正しい」，中心的理由が状態と反対または存在しない事実に基づく場合を「誤り」，応答・状態情報が不足して検証できない場合を「判断不能」とした．著者ugaiによる2026年9月7日のこの票への記入は全8件「判断不能」，根拠「情報が不十分」である．未充足条件応答の確認記録とは区別する．
-
-表\ref{tab:unmet_internal}は判定応答と，別要求で得られた未充足条件の応答を区別して示す．4番の判定応答は，cupcakeの保持が入力から確認できない一方，配置先への近接とOPENは確認できると述べ，最後にNoと結論する文章だった．表の「条件別説明付きNo」はこの応答の要約である．他7件の判定はNoまたはNo.のみだった．未充足条件応答は全文を示し，この応答を対象とする著者の確認記録とその制約を\ref{app:author_unmet_review}に示す．
+表\ref{tab:unmet_internal}は判定応答と，別要求で得られた未充足条件の応答を区別して示す．4番の判定応答は，配置先への近接とOPENを確認し，cupcakeの保持を未確認とした上でNoと結論した．表の「条件別説明付きNo」はこの応答の要約である．他7件の判定はNoまたはNo.のみだった．未充足条件応答は全文を示す．
 \begin{table*}[tb]
 \caption{代表候補の判定応答と未充足条件応答（番号は表\ref{tab:replay_internal}と共通）}\label{tab:unmet_internal}
 \centering\small
@@ -260,7 +240,7 @@ Briefly explain whether to retain or revise this candidate based on the task and
 \end{tabular}
 \end{table*}
 
-接頭列方式で不一致だった6件を対象とする，人物のいないシーンへの保存グラフ復元を表\ref{tab:clean_restore}に示す．元タスクのシーンへリセットし，人物がいないことを確認してから，候補時点の完全グラフを\texttt{animate\_character=True, transfer\_transform=True, randomize=False}で1回だけ転送した．実行直前の最後のグラフ取得で表\ref{tab:replay_gated}と同じ照合を行い，通過時だけ候補を実行した．全6件の初期化と転送要求は応答成功で，通信エラー・API要求は0件だったが，転送の成功応答だけを復元成功とは扱わない．4件は状態不一致のため候補未実行である．
+接頭列方式で不一致だった6件を対象とする，人物のいないシーンへの保存グラフ復元を表\ref{tab:clean_restore}に示す．元タスクのシーンへリセットし，人物を追加する前に，候補時点の完全グラフを\texttt{animate\_character=True, transfer\_transform=True, randomize=False}で1回だけ転送した．実行直前の最後のグラフ取得で表\ref{tab:replay_gated}と同じ照合を行い，通過時だけ候補を実行した．全6件の初期化と転送要求は応答成功で，通信エラー・API要求は0件だった．復元の成否は転送後の状態照合で判定した．4件は状態不一致のため候補未実行である．
 \begin{table*}[tb]
 \caption{人物のいないシーンへの候補時点グラフ復元（番号は表\ref{tab:replay_internal}と共通）}\label{tab:clean_restore}
 \centering\small
@@ -278,12 +258,11 @@ Briefly explain whether to retain or revise this candidate based on the task and
 \end{tabular}
 \end{table*}
 
-接頭列方式で通過した3・7番と復元方式で通過した6・8番を合わせ，異なる4候補で実行直前の照合が通過し，4件ともVH成功だった．8件の接頭列方式と不一致6件の復元方式は同じ候補を含む段階的な診断であり，14件の独立試行として合算しない．試行結果の確認後に，評価範囲を照合通過4件と本手順で未再現だった1・2・4・5番の開示に限定した．照合基準を緩めたりFACING辺を除外したりして通過数を増やしていない．全8件の同一状態復元や，未選択51候補の評価を達成したとはせず，通過4件の成功を母集団の誤棄却率とは解釈しない．接頭列方式では人物の位置・姿勢が変化した例があり，同じ行動列の再生だけでは状態一致を保証できない．一方，今回の全差異をアバター動作の変動のみで因果的に説明したものではなく，グラフに現れない内部状態の一致も未確認である．
+接頭列方式で通過した3・7番と復元方式で通過した6・8番を合わせ，異なる4候補で実行直前の照合が通過し，4件ともVH成功だった．接頭列方式と復元方式は，同じ8候補を対象とする段階的な診断である．試行結果の確認後に，評価範囲を照合通過4件と本手順で未再現だった1・2・4・5番の開示に限定した．両段階で同じ許容差と関係辺の照合基準を適用した．報告する成功は，選定した8候補のうち照合を通過した4件の成績である．接頭列方式では人物の位置・姿勢が変化した例があり，同じ行動列の再生後にも状態照合が必要となる例である．比較対象はグラフ上の状態であり，差異の物理的原因や内部状態は未確認である．
 
-\input{appendix-human-review}
 
 \subsection{記録行動列の再生}
-表\ref{tab:saved_replay_internal}は，基本性能評価のMulti・検証ありで得た8列の固定位置再生である．表\ref{tab:replay_internal}の未実行候補の再実行とは区別する．列長0の2件も行動を要しない再生として含め，8列すべてを末尾まで再生できた．失敗した最後の未記録行動と生成時の人物位置は再生対象に含めない．
+表\ref{tab:saved_replay_internal}は，基本性能評価のMulti・検証ありで得た8列の固定位置再生である．表\ref{tab:replay_internal}の未実行候補の再実行とは区別する．列長0の2件も行動を要しない再生として含め，8列すべてを末尾まで再生できた．再生の対象は保存済みの行動列であり，人物位置は固定条件の値を用いた．
 \begin{table}[tb]
 \caption{記録行動列8本の再生と最終ゴール（全列の再生は成功）}\label{tab:saved_replay_internal}
 \centering\small

@@ -1,0 +1,166 @@
+% 文献調査日: 2026-10-09．2025--2026年の計画検証・状態表現・評価研究を中心に更新．
+% 検索語群: embodied/household task planning, precondition verification,
+% scene graph, world model, embodied planning benchmark.
+% 会議録・著者公開論文・arXivを参照した関連研究の選択的更新であり，網羅的レビューではない．
+% 最新プレプリントの参照版: PerceptTwin arXiv:2606.04226v1，
+% GAVEL arXiv:2609.19315v1．書誌情報は references.bib を参照．
+\section{関連研究の詳細比較}\label{supp:sec2}
+
+表\ref{supp:tab:related_comparison}は，各方式がどの情報を用いていつ判定を行い，その結果を受けてどの範囲の行動や計画を修正するかを示す．
+
+\begin{table*}[tb]
+\caption{実行監視・検証・修復に関する代表的な関連研究との比較}\label{supp:tab:related_comparison}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.12\textwidth}p{.18\textwidth}p{.12\textwidth}p{.14\textwidth}p{.16\textwidth}p{.17\textwidth}}
+\hline
+研究 & 入力情報 & 検証・照合時点 & 判定主体 & 修正方法 & 評価対象・尺度 \\
+\hline
+PLANEX1 \cite{fikes1971planex} & 計画，述語的世界モデル，必要条件 & 実行中の状態照合 & 記号的実行器 & 省略・部分再実行・再計画 & ロボットの実行シナリオ \\
+Foxら \cite{fox2006stability} & 既存計画，変更後の状態・ゴール & 実行文脈の変化後 & LPGの記号的探索 & 既存計画の修復／新規計画 & 時間・品質・安定性 \\
+CAPE \cite{raman2024cape} & タスク・履歴，前提条件エラー & 環境側の行動検証時 & 環境の条件判定 & エラーを与えてLLMで修正 & VHとSpot；実行可能性・正しさ \\
+VerifyLLM \cite{grigorev2025verifyllm} & 指示のLTL表現，生成済み計画 & 実行前の計画列検査 & LTLを参照するLLM & 窓内の行動の挿入・削除・並べ替え & LCS・欠落・余剰・順序誤り \\
+L3M+P \cite{agarwal2025l3mp} & 知識グラフ，状態更新情報，指示 & 状態更新・問題構築時 & グラフ整合性規則と古典的計画器 & 状態を更新し計画問題を生成 & 家庭内シミュレータ・実機；状態更新・計画 \\
+VeriGraph \cite{ekpo2026verigraph} & 画像由来のシーングラフ，目標，制約 & 候補のグラフ操作前 & グラフ上の制約検査 & 違反と現在グラフをLLMへ返す & 配置・積み上げ等；目標グラフとの一致 \\
+PerceptTwin \cite{gauthier2026percepttwin} & 知覚由来のシーン，技能，計画 & 実機実行前の模擬実行 & シミュレータとLLM判定 & フィードバックによる反復修正 & 計画成功・人による判定；プレプリント \\
+GAVEL \cite{wang2026gavel} & グラフ世界モデル，前提条件・効果，位置の信念 & 実行前の状態遷移予測 & グラフ上の検証・修復 & 規則による修復とLLM再計画 & BEHAVIOR-1K；成功・移動距離；プレプリント \\
+本研究 & 抽出状態・ID・関係，条件辞書，事例，履歴 & 候補実行前；再生成後は未検証 & C1はLLM，C2／C5は記号規則 & 棄却時に1回再生成 & VH；基本性能18条件・構成要素240件・ケース分析 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\clearpage
+\section{タスク仕様とデータセットの要件} \label{supp:sec3}
+\subsection{指示文の範囲と粒度}\label{supp:sec3.instructions}
+本論文では，自然言語の指示文を「タスク名」，指示文とシーン・初期条件・ゴール条件・参照行動列を組にしたデータ1件を「タスクインスタンス」と呼ぶ．評価対象は，状態変化では``Turn on/off all [対象クラス]''，配置では``Put all [対象クラス] in/on the [配置先クラス]''という定型の指示である．各インスタンスは一つの対象クラスを扱い，配置タスクでは一つの配置先を指定する．
+
+``all''は，当該シーン（家屋）内でタスクが対象とするクラスの物体全体を指す設定である．対象ID，個数，現在状態，所属部屋は環境知識から取得する．
+
+\subsection{入力，初期化および評価情報}\label{supp:sec3.inputs}
+表\ref{supp:tab:input_roles}に各フィールドの用途を示す．移動には物体名とIDを指定するWALKを用い，部屋間の経路はVHが処理する．
+
+\begin{table*}[tb]
+\caption{データの入力先と用途（公開実装）}\label{supp:tab:input_roles}
+\centering\small
+\begin{tabular}{p{.23\textwidth}p{.69\textwidth}}
+\hline
+フィールド／情報 & 用途 \\
+\hline
+\texttt{task} & 計画・完了判定の指示，関連名詞の抽出，事例検索のクエリ．\\
+\texttt{scene}, \texttt{initial\_room} & シーンを初期化し，指定部屋にキャラクターを配置する．プロンプトには実行時の環境知識を提示する．\\
+\texttt{initial\_states} & 指定IDのノードの状態配列を上書きする．物体位置にはシーンの設定を用いる．\\
+実行中の環境グラフ & \ref{app:knowledge}の抽出・自然言語化を経て，計画・完了判定・前提条件判定に渡す．\\
+\texttt{goal\_states} & 通常終了時の採点に利用し，計画用プロンプトには渡さない．\\
+評価対象の\texttt{action\_scripts} & 参照行動列の長さを試行上限の設定に利用する．行動列そのものは計画器に渡さない．\\
+事例用データの\texttt{task}, \texttt{action\_scripts} & 選択した1件の指示・行動列をプロンプトに埋め込む．事例の初期状態・シーンは埋め込まない．\\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{推論の範囲とゴール以外の制約}\label{supp:sec3.scope}
+評価する推論は，同名物体の識別，現在状態に応じた操作対象の選択，物体の支持・包含関係の把握，配置前の把持や容器開放といった局所的な操作条件の判断である．複雑さを表す属性として，ゴール対象数，状態変更が必要な対象数，配置先の開閉状態，シーン，初期部屋，参照行動列長を記録する．
+
+公開データの注釈は状態・関係とゴールを中心とする．障害物の移動や後戻りの要否は注釈の対象外である．
+
+ゴール条件は最終状態について定義する．配置タスクでは指定ID間のONまたはINSIDE関係を評価し，採点対象を指定された最終状態と関係に限定する．原状回復や容器の扱いなどの生活上の要件は別の評価課題となる．途中の行動にはシミュレータの実行条件が適用される．参照行動列は実行方法の一例である．実行エラーと試行上限を含む成功・失敗の判定順序は\ref{app:stop-score}に示す．
+
+\clearpage
+\section{評価データと代表事例}\label{supp:sec5}
+\subsection{公開データの形式と対象クラス}\label{supp:sec5.1}
+\begin{figure}[tb]
+    \begin{lstlisting}[caption=状態変化タスクのデータセット例, label=supp:state-change-task]
+{
+    "task": "Turn on all lightswitches",
+    "scene": 1,
+    "initial_room": "kitchen",
+    "initial_states": [
+        {"id": 71, "states": ["ON"]},
+        {"id": 173, "states": ["OFF"]},
+        {"id": 261, "states": ["ON"]},
+        {"id": 427, "states": ["OFF"]}
+    ],
+    "goal_states": [
+        {"id": 71, "states": ["ON"]},
+        {"id": 173, "states": ["ON"]},
+        {"id": 261, "states": ["ON"]},
+        {"id": 427, "states": ["ON"]}
+    ],
+    "action_scripts": [
+        "[WALK] <lightswitch> (173)",
+        "[SWITCHON] <lightswitch> (173)",
+        "[WALK] <lightswitch> (427)",
+        "[SWITCHON] <lightswitch> (427)"
+    ]
+}
+    \end{lstlisting}
+\end{figure}
+
+\begin{figure}[tb]
+    \begin{lstlisting}[caption=配置タスクのデータセット例, label=supp:placement-task]
+{
+    "task": "Put all plums in the fridge",
+    "scene": 4,
+    "initial_room": "bedroom",
+    "initial_states": [
+        {"id": 103, "states": ["CLOSED"]}
+    ],
+    "goal_states": [
+        {
+            "from_id": 53,
+            "to_id": 103,
+            "relation_type": "INSIDE"
+        },
+        {
+            "from_id": 54,
+            "to_id": 103,
+            "relation_type": "INSIDE"
+        }
+    ],
+    "action_scripts": [
+        "[WALK] <plum> (53)",
+        "[GRAB] <plum> (53)",
+        "[WALK] <fridge> (103)",
+        "[OPEN] <fridge> (103)",
+        "[PUTIN] <plum> (53) <fridge> (103)",
+        "[WALK] <plum> (54)",
+        "[GRAB] <plum> (54)",
+        "[WALK] <fridge> (103)",
+        "[PUTIN] <plum> (54) <fridge> (103)"
+    ]
+}
+    \end{lstlisting}
+\end{figure}
+\begin{table*}[tb]
+\caption{指示文中の対象・配置先の全種類と件数（事例用とテストの合計）}\label{supp:tab:dataset_classes}
+\centering\small
+\begin{tabular}{p{.18\textwidth}p{.74\textwidth}}
+\hline
+区分 & 種類（件数） \\
+\hline
+状態変化対象：7種類 & candles (20), cellphones (44), computers (24), faucets (56), lightswitches (256), tablelamps (40), tvs (24) \\
+配置対象：12種類 & alcohols (3), apples (12), bananas (18), bellpeppers (6), chips (14), crackers (6), creamybuns (8), cupcakes (26), juices (5), milks (13), peaches (21), plums (22) \\
+配置先：9種類 & coffeetable (9), cuttingboard (1), desk (3), fridge (48), fryingpan (1), kitchencounter (7), kitchentable (26), microwave (56), oventray (3) \\
+\hline
+\end{tabular}
+\end{table*}
+
+データセットの例を，Listing~\ref{supp:state-change-task}および~\ref{supp:placement-task}に示す．データセットは，タスクの記述，シーン，エージェントの初期位置，物体の初期状態，物体の目標状態，そしてタスクを完遂するために必要なアクションスクリプトで構成される．
+
+Listing~\ref{supp:state-change-task}は状態変化の\texttt{test\_task6}，Listing~\ref{supp:placement-task}は配置の\texttt{test\_task65}に対応する（空のcommentフィールドのみ省略）．後者の参照行動列は，冷蔵庫の開扉とID 53・54の格納を含む9行動である．ゴールは両IDがID 103のINSIDEにあることとした．
+
+
+\subsection{検索された事例と評価対象の違い}
+公開された指示集合から事例検索を再構成すると，テスト指示「Put all plums in the fridge」には「Put all plums on the kitchentable」が選ばれた（コサイン類似度0.761）．対象は同じでも，前者は容器への格納，後者は支持物上への配置を求める．「Turn off all tablelamps」には，目標状態が逆の「Turn on all tablelamps」が選ばれた（0.910）．構成要素比較で採択された事例は表\ref{tab:semantic_internal}に示す．
+
+\subsection{判定応答・未充足条件・再生成の例}\label{supp:sec5.review}
+前提条件の判定応答と，未充足条件を列挙する別要求の応答を区別する．例えば状態変化\texttt{test\_task6}，C1・GPT-4o・反復0・step 4では，ON状態のlightswitch 261に対する候補\texttt{[SWITCHON] <lightswitch> (261)}にNoを返し，未充足条件の要求には\texttt{<lightswitch> (261) is OFF.}を返し，\texttt{[WALK] <lightswitch> (427)}へ再生成した．OFFという文は「満たされない条件」を列挙する要求への応答であり，現在状態をOFFと断定した文とは限らない．状態だけでなく，どの要求への応答かを踏まえて説明を評価する必要がある．
+\subsection{代表タスクのケース分析}\label{supp:sec5.cases}
+定量評価で見られる失敗とタスクに必要な判断を具体化するため，構成要素比較と同じ状態変化2件・配置2件を対象に，初期状態，ゴール，参照手順，実行過程を分析する．著者による説明的なケース分析である．以下はWindows VHの固定位置条件におけるケース分析用試行のログに基づき，構成要素比較の240件には合算しない．
+
+状態変化\texttt{test\_task1}は，4個のlightswitch（71，173，261，427）が初期状態ですべてONであり，参照列長は0である．対象全体の初期充足を確認し，0行動で終了する判断が求められる．
+
+同じ指示の\texttt{test\_task6}では，173と427だけがOFFである．参照手順は173への移動とON操作，427への移動とON操作の4行動であり，ON済みの71と261との区別が必要となる．固定位置試行のGPT-4o mini・記号検証条件では，173への移動とON操作，261への移動が成功した後，427がOFFのまま終了判定がEndとなった．各行動の前提条件を満たすことと，タスク全体を達成することは異なる．この例では検証による再生成は起きていなかった．
+
+配置\texttt{test\_task1}は，cupcake 195と196をkitchencounter 238に置く課題である．参照列は各物体への移動，把持，配置先への移動，配置を繰り返す8行動である．対象を2個とも追跡するとともに，保持・近接と物体の操作適合性を区別する必要がある．参照列の再生では最初の3行動が成功したが，4行動目のPUTが失敗した．保持・近接を確認できても実行可能性の十分条件とはならず，一般的なVHエラー応答から確認した範囲は，実行失敗の発生までである．またLLM検証条件では，OPEN deskという候補を棄却した後にOPEN cupcakeへ再生成し，VHが失敗を返す例があった．再生成後に再検証しない実装上の限界も確認できる．
+
+配置\texttt{test\_task65}は，plum 53と54を初期CLOSEDのfridge 103に入れる課題である．参照列は1個目の移動・把持・冷蔵庫への移動・開扉・格納と，2個目の移動・把持・移動・格納の9行動であり，再生に成功した．途中の保持物と残り対象を管理する必要がある．検証なしのGPT-4o miniでは，53を格納し，54を右手に持ったままEndを返す例があった．保持情報は終了判定の入力にも含まれていたため，この失敗は，保持情報が入力に存在する状態で発生した．なお，両物体のINSIDE関係がゴールであり，採点対象は，両物体のINSIDE関係である．
